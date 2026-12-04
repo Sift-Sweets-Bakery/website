@@ -90,21 +90,23 @@ const wsfLockup = (cls = "") => `
   </span>`;
 
 // ---------- sections ----------
+// BASE is "" on the home page and "/" on story pages, so "#toolkit" becomes "/#toolkit" there.
+let BASE = "";
 const guidelinesHref = links.passGuidelinesPdf || links.passHome;
 
 const header = () => `
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a href="#top" class="brand">${p4pLogo}</a>
+    <a href="${BASE}#top" class="brand">${p4pLogo}</a>
     ${wsfLockup("wsf--header")}
     <nav class="site-nav" aria-label="On this page">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>
         ${icon("menu", "icon icon-open")}${icon("close", "icon icon-close")}<span class="visually-hidden">Menu</span>
       </button>
       <ul id="nav-list" class="nav-list" data-nav-list>
-        ${c.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join("")}
-        <li class="nav-cta-item"><a class="btn btn-primary btn-sm" href="#toolkit">${esc(c.hero.primaryCta)}</a></li>
+        ${c.nav.map((n) => `<li><a href="${esc(BASE + n.href)}">${esc(n.label)}</a></li>`).join("")}
+        <li class="nav-cta-item"><a class="btn btn-primary btn-sm" href="${BASE}#toolkit">${esc(c.hero.primaryCta)}</a></li>
       </ul>
     </nav>
   </div>
@@ -405,7 +407,7 @@ const footer = () => `
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="#top" class="brand brand--light">${p4pLogo}</a>
+      <a href="${BASE}#top" class="brand brand--light">${p4pLogo}</a>
       ${wsfLockup("wsf--footer")}
     </div>
     <ul class="footer-links" role="list">
@@ -420,9 +422,146 @@ const footer = () => `
       ${flag(c.footer.disclaimerNote)}
       <p>&copy; ${new Date().getFullYear()} Parents4PASS &middot; #Parents4PASS</p>
     </div>
-    <a class="back-to-top" href="#top">${icon("up")} ${esc(c.footer.backToTop)}</a>
+    <a class="back-to-top" href="#main">${icon("up")} ${esc(c.footer.backToTop)}</a>
   </div>
 </footer>`;
+
+// ---------- parent stories ----------
+const S = c.stories;
+const plain = (s = "") => fill(s).replace(/\[(?:TBD|PLACEHOLDER):?\s*([^\]]*)\]/gi, "$1").replace(/[[\]]/g, "");
+const fmtDate = (d) => {
+  const t = Date.parse(d);
+  return isNaN(t) ? esc(d || "") : new Date(t).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+};
+const posts = (S.posts || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const storyHref = (p) => p.externalUrl || `/stories/${p.slug}/`;
+
+const storyCard = (p) => `
+  <li class="story-card">
+    <p class="story-meta">${p.date ? `<time datetime="${esc(p.date)}">${fmtDate(p.date)}</time>` : ""}</p>
+    <h3><a href="${esc(storyHref(p))}"${ext(storyHref(p))} class="story-link">${rich(p.title)}</a></h3>
+    <p class="story-excerpt">${rich(p.excerpt)}</p>
+    <p class="story-byline"><span class="story-avatar" aria-hidden="true">${esc(plain(p.author).trim().charAt(0) || "P")}</span><span><strong>${rich(p.author)}</strong>${p.role ? `<br><span class="story-role">${rich(p.role)}</span>` : ""}</span></p>
+    ${p.note ? `<p class="ph-note ph-note--sm">${rich(p.note)}</p>` : ""}
+    <span class="story-more" aria-hidden="true">${esc(S.readMore)}${p.externalUrl ? " on passk12.org" : ""} ${icon("arrow")}</span>
+  </li>`;
+
+const F = S.form, L = F.fields, formName = config.forms.storyFormName;
+const storyForm = () => `
+  <div class="share-story" id="share-story">
+    <div class="share-story-intro">
+      <h3 class="share-title">${esc(F.title)}</h3>
+      <p>${rich(F.intro)}</p>
+      <h4>${esc(F.guidelinesTitle)}</h4>
+      <ul class="tick-list">${F.guidelines.map((g) => `<li>${rich(g)}</li>`).join("")}</ul>
+      ${flag(F.privacyNote)}
+    </div>
+    <form class="story-form" name="${esc(formName)}" method="POST" action="/thanks/" enctype="multipart/form-data"
+          data-netlify="true" netlify-honeypot="bot-field" data-story-form data-max-mb="${Number(config.forms.maxPhotoMb) || 5}" novalidate>
+      <input type="hidden" name="form-name" value="${esc(formName)}">
+      <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field-row">
+        <div class="field">
+          <label for="sf-name">${esc(L.name)} <span class="req" aria-hidden="true">*</span></label>
+          <input id="sf-name" name="name" type="text" autocomplete="name" required aria-describedby="sf-name-hint">
+          <p class="hint" id="sf-name-hint">${esc(L.nameHint)}</p>
+        </div>
+        <div class="field">
+          <label for="sf-email">${esc(L.email)} <span class="req" aria-hidden="true">*</span></label>
+          <input id="sf-email" name="email" type="email" autocomplete="email" required aria-describedby="sf-email-hint">
+          <p class="hint" id="sf-email-hint">${esc(L.emailHint)}</p>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="sf-location">${esc(L.location)}</label>
+          <input id="sf-location" name="location" type="text" autocomplete="address-level2" aria-describedby="sf-location-hint">
+          <p class="hint" id="sf-location-hint">${esc(L.locationHint)}</p>
+        </div>
+        <div class="field">
+          <label for="sf-role">${esc(L.role)}</label>
+          <select id="sf-role" name="role">${L.roleOptions.map((o) => `<option>${esc(o)}</option>`).join("")}</select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sf-title">${esc(L.title)} <span class="req" aria-hidden="true">*</span></label>
+        <input id="sf-title" name="title" type="text" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="sf-story">${esc(L.story)} <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="sf-story" name="story" rows="9" required minlength="200" aria-describedby="sf-story-hint sf-story-count"></textarea>
+        <p class="hint"><span id="sf-story-hint">${esc(L.storyHint)}</span> <span id="sf-story-count" class="word-count" aria-live="polite" data-word-count></span></p>
+      </div>
+      <div class="field">
+        <label for="sf-photo">${esc(L.photo)}</label>
+        <input id="sf-photo" name="photo" type="file" accept="image/jpeg,image/png" aria-describedby="sf-photo-hint">
+        <p class="hint" id="sf-photo-hint">${esc(L.photoHint)}</p>
+      </div>
+      <div class="field field-check">
+        <input id="sf-consent" name="consent_publish" type="checkbox" value="yes" required>
+        <label for="sf-consent">${esc(L.consentPublish)} <span class="req" aria-hidden="true">*</span></label>
+      </div>
+      <div class="field field-check">
+        <input id="sf-age" name="consent_age" type="checkbox" value="yes" required>
+        <label for="sf-age">${esc(L.consentAge)} <span class="req" aria-hidden="true">*</span></label>
+      </div>
+      <p class="form-error" role="alert" data-form-error hidden></p>
+      <button class="btn btn-primary btn-lg" type="submit" data-submit>${icon("send")} <span>${esc(L.submit)}</span></button>
+    </form>
+    <div class="form-success" data-form-success tabindex="-1" hidden>
+      <span class="success-icon" aria-hidden="true">${icon("check")}</span>
+      <p>${rich(F.success)}</p>
+    </div>
+  </div>
+  <script type="application/json" id="form-messages">${JSON.stringify({ error: F.error }).replace(/</g, "\\u003c")}</script>`;
+
+const stories = () => {
+  if (!config.features.showStories) return "";
+  return `
+<section class="section" id="stories" aria-labelledby="stories-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">${esc(S.eyebrow)}</p>
+      <h2 id="stories-title">${esc(S.title)}</h2>
+      <p class="lead">${rich(S.intro)}</p>
+    </header>
+    ${posts.length ? `<ul class="story-grid" role="list">${posts.map(storyCard).join("")}</ul>` : ""}
+    ${storyForm()}
+  </div>
+</section>`;
+};
+
+const storyPage = (p) => {
+  const others = posts.filter((o) => o !== p).slice(0, 3);
+  return `
+<article class="article">
+  <div class="container container-narrow">
+    <a class="text-link back-link" href="/#stories">${icon("arrow", "icon icon-flip")} ${esc(S.backLabel)}</a>
+    <p class="eyebrow">${esc(S.eyebrow)}</p>
+    <h1 class="article-title">${rich(p.title)}</h1>
+    <p class="story-byline story-byline--lg"><span class="story-avatar" aria-hidden="true">${esc(plain(p.author).trim().charAt(0) || "P")}</span>
+      <span><strong>${rich(p.author)}</strong>${p.role ? ` &middot; ${rich(p.role)}` : ""}${p.date ? `<br><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time>` : ""}</span></p>
+    ${p.image ? `<img class="article-image" src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}">` : ""}
+    <div class="article-body">${paras(p.body || p.excerpt)}</div>
+    <aside class="article-cta">
+      <h2>${esc(F.title)}</h2>
+      <p>${rich(S.intro)}</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/#share-story">${icon("send")} ${esc(F.title)}</a><a class="btn btn-outline" href="/#toolkit">${esc(c.hero.primaryCta)}</a></div>
+    </aside>
+    ${others.length ? `<h2 class="more-title">${esc(S.moreTitle)}</h2><ul class="story-grid story-grid--compact" role="list">${others.map(storyCard).join("")}</ul>` : ""}
+  </div>
+</article>`;
+};
+
+const thanksPage = () => `
+<section class="section">
+  <div class="container container-narrow thanks">
+    <span class="success-icon" aria-hidden="true">${icon("check")}</span>
+    <h1>Thank you!</h1>
+    <p class="lead">${rich(F.success)}</p>
+    <div class="btn-row btn-row--center"><a class="btn btn-primary" href="/#toolkit">${esc(c.hero.primaryCta)}</a><a class="btn btn-outline" href="/">Back to Parents4PASS</a></div>
+  </div>
+</section>`;
 
 // ---------- data for copy buttons ----------
 const copyData = {};
@@ -437,32 +576,33 @@ const gaSnippet = gaEnabled
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(gaId)}');</script>`
   : `<!-- GA4 disabled: set ga4MeasurementId in src/config.json -->`;
 
-// ---------- page ----------
+// ---------- page shell ----------
 const seo = config.seo;
 const ogImage = seo.ogImage.startsWith("http") ? seo.ogImage : siteUrl + seo.ogImage;
 
-const html = `<!DOCTYPE html>
+const shell = ({ title, description, path = "/", type = "website", body, noindex = false, extraJson = "" }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(seo.title)}</title>
-  <meta name="description" content="${esc(seo.description)}">
-  <link rel="canonical" href="${esc(siteUrl)}/">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(siteUrl + path)}">
+  ${noindex ? '<meta name="robots" content="noindex">' : ""}
   <meta name="theme-color" content="#16264a">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="Parents4PASS">
-  <meta property="og:title" content="${esc(seo.title)}">
-  <meta property="og:description" content="${esc(seo.description)}">
-  <meta property="og:url" content="${esc(siteUrl)}/">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(siteUrl + path)}">
   <meta property="og:image" content="${esc(ogImage)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Parents4PASS: free school safety tools for parents">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(seo.title)}">
-  <meta name="twitter:description" content="${esc(seo.description)}">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -476,26 +616,35 @@ const html = `<!DOCTYPE html>
 <body>
 ${header()}
 <main id="main">
-${hero()}
-${why()}
-${puzzle()}
-${getStarted()}
-${toolkit()}
-${emails()}
-${social()}
-${talking()}
-${faqs()}
-${webinar()}
-${closing()}
+${body}
 </main>
 ${footer()}
 <div class="toast" role="status" aria-live="polite" data-toast></div>
-<script type="application/json" id="copy-data">${JSON.stringify(copyData).replace(/</g, "\\u003c")}</script>
-<script type="application/json" id="share-data">${JSON.stringify({ url: siteUrl + "/", text: c.closing.shareText, title: "Parents4PASS" }).replace(/</g, "\\u003c")}</script>
+${extraJson}
 <script src="/js/main.js" defer></script>
 </body>
 </html>
 `;
+
+const json = (id, data) => `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+
+// Home page
+BASE = "";
+const html = shell({
+  title: seo.title,
+  description: seo.description,
+  body: [hero(), why(), puzzle(), getStarted(), toolkit(), emails(), social(), talking(), stories(), faqs(), webinar(), closing()].join("\n"),
+  extraJson: json("copy-data", copyData) + "\n" + json("share-data", { url: siteUrl + "/", text: c.closing.shareText, title: "Parents4PASS" }),
+});
+
+// Story pages (only for stories hosted here, not ones that link elsewhere) and the form's thank-you page
+BASE = "/";
+const localPosts = config.features.showStories ? posts.filter((p) => !p.externalUrl && p.slug) : [];
+const pages = localPosts.map((p) => ({
+  path: `/stories/${p.slug}/`,
+  html: shell({ title: `${plain(p.title)} | Parents4PASS`, description: plain(p.excerpt), path: `/stories/${p.slug}/`, type: "article", body: storyPage(p) }),
+}));
+pages.push({ path: "/thanks/", html: shell({ title: "Thank you | Parents4PASS", description: seo.description, path: "/thanks/", body: thanksPage(), noindex: true }) });
 
 // ---------- write ----------
 rmSync(out, { recursive: true, force: true });
@@ -504,11 +653,16 @@ for (const dir of ["styles", "js", "assets"]) {
   if (existsSync(join(src, dir))) cpSync(join(src, dir), join(out, dir), { recursive: true });
 }
 writeFileSync(join(out, "index.html"), html);
+for (const pg of pages) {
+  mkdirSync(join(out, pg.path), { recursive: true });
+  writeFileSync(join(out, pg.path, "index.html"), pg.html);
+}
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+const urls = ["/", ...localPosts.map((p) => `/stories/${p.slug}/`)];
 writeFileSync(
   join(out, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(siteUrl)}/</loc></url></urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${esc(siteUrl + u)}</loc></url>`).join("")}</urlset>\n`
 );
 
 const placeholders = (html.match(/class="ph[ "-]/g) || []).length;
-console.log(`✓ Built dist/index.html  (${placeholders} placeholder flags to review, GA4 ${gaEnabled ? "on" : "off"}, webinar ${config.features.showWebinar ? "shown" : "hidden"})`);
+console.log(`✓ Built dist/index.html + ${localPosts.length} story page(s)  (${placeholders} placeholder flags to review, GA4 ${gaEnabled ? "on" : "off"}, webinar ${config.features.showWebinar ? "shown" : "hidden"})`);

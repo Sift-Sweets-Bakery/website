@@ -168,3 +168,81 @@
     fromHash();
   });
 })();
+
+/* ---------- parent story form (Netlify Forms) ---------- */
+(function () {
+  "use strict";
+  var form = document.querySelector("[data-story-form]");
+  if (!form) return;
+  var errorBox = form.querySelector("[data-form-error]");
+  var success = document.querySelector("[data-form-success]");
+  var submit = form.querySelector("[data-submit]");
+  var story = form.querySelector("textarea[name='story']");
+  var counter = form.querySelector("[data-word-count]");
+  var photo = form.querySelector("input[type='file']");
+  var maxMb = Number(form.dataset.maxMb) || 5;
+  var messages = {};
+  try { messages = JSON.parse(document.getElementById("form-messages").textContent); } catch (e) {}
+
+  function words(t) { var m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+  if (story && counter) {
+    var update = function () { var n = words(story.value); counter.textContent = n ? n + (n === 1 ? " word" : " words") : ""; };
+    story.addEventListener("input", update);
+    update();
+  }
+
+  function showError(msg, field) {
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+    if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+  }
+
+  form.addEventListener("input", function (e) {
+    if (e.target.getAttribute("aria-invalid")) e.target.removeAttribute("aria-invalid");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+
+    // Friendly validation with focus on the first problem.
+    var fields = Array.prototype.slice.call(form.querySelectorAll("input, select, textarea"));
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.name === "bot-field" || f.type === "hidden") continue;
+      if (!f.checkValidity()) {
+        var label = form.querySelector("label[for='" + f.id + "']");
+        var name = label ? label.textContent.replace("*", "").trim() : "This field";
+        var msg = f.type === "checkbox" ? "Please check: " + name
+          : f.validity.typeMismatch ? "Please enter a valid email address."
+          : f.validity.tooShort ? "Your story looks a little short. Please share a few more sentences."
+          : "Please fill in: " + name;
+        return showError(msg, f);
+      }
+    }
+    if (photo && photo.files[0] && photo.files[0].size > maxMb * 1024 * 1024) {
+      return showError("That photo is larger than " + maxMb + " MB. Please choose a smaller one.", photo);
+    }
+
+    submit.classList.add("is-loading");
+    submit.setAttribute("aria-busy", "true");
+
+    // Send as multipart so the optional photo is included.
+    fetch("/", { method: "POST", body: new FormData(form) })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        if (typeof window.gtag === "function") window.gtag("event", "story_submit", {});
+        else if (window.console) console.debug("[analytics] story_submit");
+      })
+      .catch(function () {
+        showError(messages.error || "Something went wrong. Please try again.");
+      })
+      .then(function () {
+        submit.classList.remove("is-loading");
+        submit.removeAttribute("aria-busy");
+      });
+  });
+})();

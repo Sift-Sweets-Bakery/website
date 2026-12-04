@@ -61,6 +61,40 @@ All in `src/config.json`:
 
 Local files go in `src/assets/downloads/` and are linked as `/assets/downloads/<file>`.
 
+## Parent stories (blog submissions)
+
+Parents submit stories through the **Share your story** form on the page. It uses [Netlify Forms](https://docs.netlify.com/forms/setup/), so there is no server or database to run.
+
+**One-time setup in Netlify:**
+1. Site configuration → Forms → **Enable form detection**, then redeploy.
+2. Forms → Form notifications → add an **email notification** for the `parent-story` form so your team hears about new submissions.
+3. Optional: turn on spam filtering (a hidden honeypot field is already in the form).
+
+**Moderation workflow (nothing is published automatically):**
+1. Read the submission in Netlify → Forms → `parent-story`. Photos are attached as file links.
+2. Check that the parent ticked both consent boxes. Remove anything that identifies a child or describes a specific school's security gaps. Email the parent if you edit anything meaningful.
+3. Add the story to `stories.posts` in `src/content.json`:
+
+```json
+{
+  "slug": "how-our-pto-started",
+  "title": "How our PTO started the conversation",
+  "author": "Jamie R.",
+  "role": "Parent, Austin, TX",
+  "date": "2027-01-15",
+  "excerpt": "One or two sentences for the card.",
+  "body": "First paragraph.\n\nSecond paragraph.",
+  "image": "/assets/img/stories/how-our-pto-started.jpg",
+  "imageAlt": "Describe the photo"
+}
+```
+
+4. Deploy. The story appears in the Stories section (newest first) and gets its own page at `/stories/<slug>/`, which is added to the sitemap.
+
+A story with `externalUrl` instead of `body` links out (used for Candice's "I'm Just a Mom" post). Delete the sample placeholder story before launch. Form wording, guidelines and the success message are all under `stories.form` in `content.json`. Hide the whole section with `features.showStories: false`.
+
+Note: Netlify's free tier includes 100 form submissions a month; check the current limit against expected volume.
+
 ## Webinar section
 
 Built but hidden. When the date, speaker and registration link are confirmed:
@@ -81,6 +115,7 @@ Set `ga4MeasurementId` in `config.json`. While it is `G-XXXXXXX`, no tracking co
 | `outbound_click` | Any link to passk12.org | link text + `link_url` |
 | `share_click` | Share button in the closing band | method |
 | `toolkit_view` | "View & copy" toolkit cards | card id |
+| `story_submit` | Parent story form sent | |
 
 ## Domain
 
@@ -94,4 +129,4 @@ Set `siteUrl` in `config.json`. It drives the canonical URL, Open Graph tags, si
 
 ## Accessibility notes
 
-Semantic landmarks and headings, skip link, visible focus rings, native `<details>` accordions (keyboard accessible without JS), ARIA tabs with arrow-key support (all emails show if JS is off), reduced-motion support and AA contrast on text. Re-check contrast if brand colors change.
+Labelled form fields with inline error messages that move focus to the problem, semantic landmarks and headings, skip link, visible focus rings, native `<details>` accordions (keyboard accessible without JS), ARIA tabs with arrow-key support (all emails show if JS is off), reduced-motion support and AA contrast on text. Re-check contrast if brand colors change.

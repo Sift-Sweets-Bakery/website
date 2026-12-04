@@ -1,15 +1,13 @@
 {
   "_readme": "Site-wide settings. Change values here; no code edits needed. See README.md.",
-
   "siteUrl": "https://parents4pass.org",
   "ga4MeasurementId": "G-XXXXXXX",
-
   "features": {
     "showWebinar": false,
     "showVideo": true,
-    "showDraftBadges": true
+    "showDraftBadges": true,
+    "showStories": true
   },
-
   "links": {
     "passHome": "https://passk12.org/",
     "passGuidelinesPdf": "",
@@ -20,21 +18,23 @@
     "socialGraphicsZip": "",
     "contactEmail": ""
   },
-
   "logos": {
     "parents4pass": "",
     "wsf": ""
   },
-
   "video": {
     "src": "",
     "poster": "",
     "captions": ""
   },
-
   "seo": {
     "title": "Parents4PASS | Free school safety toolkit for parents",
     "description": "You don't have to be a security expert to help make your child's school safer. Free, practical tools to help parents start informed conversations about school safety.",
     "ogImage": "/assets/img/og-image.png"
+  },
+  "forms": {
+    "_readme": "Netlify Forms. Turn on form detection and email notifications in the Netlify dashboard (Forms).",
+    "storyFormName": "parent-story",
+    "maxPhotoMb": 5
   }
 }
