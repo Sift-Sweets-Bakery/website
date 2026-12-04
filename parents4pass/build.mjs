@@ -81,13 +81,16 @@ const p4pLogo = config.logos.parents4pass
   ? `<img src="${esc(config.logos.parents4pass)}" alt="Parents4PASS" class="logo-img">`
   : `<span class="wordmark" aria-label="Parents4PASS">Parents<span class="wordmark-4">4</span>PASS</span>`;
 
-const wsfLockup = (cls = "") => `
-  <span class="wsf ${cls}">
-    ${config.logos.wsf
-      ? `<img src="${esc(config.logos.wsf)}" alt="SIA Women in Security Forum" class="wsf-img">`
-      : `<span class="wsf-mark" aria-hidden="true">WSF</span>`}
-    <span class="wsf-text"><span class="wsf-kicker">Powered by</span> SIA Women in Security Forum</span>
-  </span>`;
+const wsfLockup = (cls = "") =>
+  config.logos.wsf
+    ? `<span class="wsf wsf--logo ${cls}">
+        <span class="wsf-kicker">Powered by</span>
+        <img src="${esc(config.logos.wsf)}" alt="SIA Women in Security Forum" class="wsf-img" width="300" height="115">
+      </span>`
+    : `<span class="wsf ${cls}">
+        <span class="wsf-mark" aria-hidden="true">WSF</span>
+        <span class="wsf-text"><span class="wsf-kicker">Powered by</span> SIA Women in Security Forum</span>
+      </span>`;
 
 // ---------- sections ----------
 // BASE is "" on the home page and "/" on story pages, so "#toolkit" becomes "/#toolkit" there.

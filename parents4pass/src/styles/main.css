@@ -341,3 +341,26 @@ mark.field { background: var(--color-sun-100); color: var(--color-ink); border-b
 .thanks h1 { font-size: clamp(2.2rem, 6vw, 3rem); }
 .story-grid + .share-story { margin-top: 3rem; }
 .back-link { display: flex; width: fit-content; }
+
+/* WSF logo lockup (real logo) */
+.wsf--logo { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.wsf--logo .wsf-img { height: 40px; width: auto; }
+.wsf--header.wsf--logo { max-width: none; }
+@media (min-width: 960px) { .wsf--header.wsf--logo .wsf-img { height: 46px; } }
+.wsf--footer.wsf--logo { padding: 0.75rem 1rem 0.85rem; border-radius: var(--radius-sm); background: #fff; color: var(--color-muted); }
+.wsf--footer.wsf--logo .wsf-img { height: 54px; }
+@media (max-width: 639px) {
+  .wsf--header.wsf--logo { display: inline-flex; padding-left: 0.65rem; margin-left: -0.25rem; }
+  .wsf--header.wsf--logo .wsf-kicker { font-size: 0.55rem; }
+  .wsf--header.wsf--logo .wsf-img { height: 28px; }
+  .site-header .wordmark { font-size: 1.2rem; }
+}
+.wordmark { white-space: nowrap; }
+.wsf--header.wsf--logo { flex-direction: row; align-items: center; gap: 0.6rem; }
+.wsf--header.wsf--logo .wsf-kicker { max-width: 4.5em; line-height: 1.2; }
+@media (max-width: 639px) {
+  .wsf--header.wsf--logo .wsf-kicker { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wsf--header.wsf--logo .wsf-img { height: 30px; }
+}
+@media (max-width: 359px) { .wsf--header.wsf--logo .wsf-img { height: 24px; } .site-header .wordmark { font-size: 1.05rem; } }
+.wsf--header.wsf--logo .wsf-kicker { flex: none; max-width: none; white-space: nowrap; }
