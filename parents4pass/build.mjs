@@ -92,6 +92,11 @@ const wsfLockup = (cls = "") =>
         <span class="wsf-text"><span class="wsf-kicker">Powered by</span> SIA Women in Security Forum</span>
       </span>`;
 
+const passLogo = (cls = "") =>
+  config.logos.pass
+    ? `<a class="pass-logo ${cls}" href="${esc(links.passHome)}"${ext(links.passHome)} data-label="pass_logo"><img src="${esc(config.logos.pass)}" alt="PASS: Partner Alliance for Safer Schools" width="200" height="84"></a>`
+    : "";
+
 // ---------- sections ----------
 // BASE is "" on the home page and "/" on story pages, so "#toolkit" becomes "/#toolkit" there.
 let BASE = "";
@@ -186,6 +191,7 @@ const why = () => `
           <p>${rich(p.body)}</p>
         </li>`).join("")}
     </ul>
+    ${config.logos.pass ? `<div class="about-pass">${passLogo()}<p>${rich(c.why.about.text)} <a class="text-link" href="${esc(links.passHome)}"${ext(links.passHome)}>${esc(c.why.about.link)} ${icon("arrow")}</a></p></div>` : ""}
     <aside class="callout" aria-label="${esc(c.why.callout.title)}">
       ${icon("flame", "icon callout-icon")}
       <div>
@@ -411,7 +417,7 @@ const footer = () => `
   <div class="container footer-grid">
     <div class="footer-brand">
       <a href="${BASE}#top" class="brand brand--light">${p4pLogo}</a>
-      ${wsfLockup("wsf--footer")}
+      <div class="footer-logos">${wsfLockup("wsf--footer")}${passLogo("pass-logo--footer")}</div>
     </div>
     <ul class="footer-links" role="list">
       <li><a href="${esc(links.passHome)}"${ext(links.passHome)}>${esc(c.footer.passLabel)}</a></li>
