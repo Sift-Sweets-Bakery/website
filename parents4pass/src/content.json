@@ -1,0 +1,269 @@
+{
+  "_readme": "All page copy lives here. Edit the text between the quotes. [Square brackets] show up highlighted as fill-in fields. Anything containing TBD or PLACEHOLDER shows up as a yellow review flag. {{siteUrl}} is swapped for the site address set in config.json. To start a new paragraph inside an email, use \\n\\n.",
+
+  "nav": [
+    { "label": "Why it matters", "href": "#why" },
+    { "label": "Get started", "href": "#get-started" },
+    { "label": "Toolkit", "href": "#toolkit" },
+    { "label": "FAQs", "href": "#faqs" }
+  ],
+
+  "hero": {
+    "eyebrow": "A grassroots initiative for parents and caregivers",
+    "title": "Parents4PASS",
+    "tagline": "You don't have to be a security expert to help make your child's school safer.",
+    "taglineIsPlaceholder": true,
+    "supporting": "Free, practical tools to help you start informed conversations about school safety.",
+    "primaryCta": "Get the toolkit",
+    "secondaryCta": "Download the PASS Guidelines",
+    "imageAlt": "Parents walking their children into school in the morning",
+    "imageNote": "[PLACEHOLDER: photo of families at school drop-off]"
+  },
+
+  "why": {
+    "eyebrow": "Why it matters",
+    "title": "Free guidance exists. Most parents just haven't heard of it.",
+    "intro": "Many security professionals know about the PASS Guidelines and how valuable they are. Most parents have never heard of them. Parents4PASS bridges that gap.",
+    "draftNote": "[TBD: final overview copy from Candice]",
+    "points": [
+      {
+        "title": "Created by volunteers, free for everyone",
+        "body": "PASS (Partner Alliance for Safer Schools) is a volunteer-founded, nonprofit coalition that publishes free, product-neutral guidelines for K-12 school safety and security."
+      },
+      {
+        "title": "Step by step, at every school's pace",
+        "body": "The Guidelines are voluntary. They give schools a step-by-step way to see where they are today and improve over time."
+      },
+      {
+        "title": "Parents can be the spark",
+        "body": "Just asking \"Have we looked at the PASS Guidelines?\" can start an important conversation."
+      }
+    ],
+    "callout": {
+      "title": "Think about fire codes",
+      "body": "Fire codes have made school fire deaths extremely rare. Basic standards for protecting students in school buildings exist too. They just aren't widely known yet.",
+      "note": "[TBD: Candice to confirm exact wording and any statistic before launch]"
+    },
+    "video": {
+      "title": "Hear from a parent who started it",
+      "caption": "Candice Aragon explains how one question to her school became Parents4PASS.",
+      "placeholder": "[PLACEHOLDER: Candice's explainer video, self-hosted file coming]"
+    }
+  },
+
+  "puzzle": {
+    "eyebrow": "One piece of the puzzle",
+    "title": "This doesn't replace other important conversations.",
+    "body": "Parents4PASS isn't meant to replace conversations about mental health, gun policy or other important issues. It focuses on one practical, often-overlooked piece: how school buildings and procedures are set up to protect students every day."
+  },
+
+  "getStarted": {
+    "eyebrow": "How to get involved",
+    "title": "Four simple ways to take part",
+    "steps": [
+      { "title": "Learn the basics", "body": "Skim the free PASS Guidelines and the overview on this page. No expertise required." },
+      { "title": "Reach out to your school", "body": "Use our sample emails to contact your principal, school safety lead or district." },
+      { "title": "Rally other parents", "body": "Share this toolkit with your PTO/PTA and ask for a few minutes on a meeting agenda." },
+      { "title": "Spread the word", "body": "Post on social media using #Parents4PASS so other parents can find it too." }
+    ],
+    "contactsTitle": "Who to contact",
+    "contacts": [
+      "Your principal",
+      "The person responsible for safety at your school",
+      "Your PTO/PTA",
+      "Your school board",
+      "Your district safety contact",
+      "Your local elected officials"
+    ]
+  },
+
+  "toolkit": {
+    "eyebrow": "The toolkit",
+    "title": "Everything you need, free to use",
+    "intro": "Download the guidelines, copy a ready-made email or grab graphics to share. Use as much or as little as you like.",
+    "cards": [
+      {
+        "id": "guidelines",
+        "icon": "book",
+        "title": "PASS School Security Guidelines",
+        "description": "The free, nonprofit framework schools use to assess and improve safety step by step.",
+        "format": "PDF",
+        "button": "Download",
+        "linkKey": "passGuidelinesPdf",
+        "event": "guidelines_download",
+        "status": "[TBD: direct PDF link from PASS]"
+      },
+      {
+        "id": "checklist",
+        "icon": "check",
+        "title": "PASS Safety & Security Checklist",
+        "description": "A quick checklist that helps schools see where they stand across each layer.",
+        "format": "PDF",
+        "button": "Download",
+        "linkKey": "passChecklistPdf",
+        "event": "asset_download",
+        "status": "[TBD: direct PDF link from PASS]"
+      },
+      {
+        "id": "email-leaders",
+        "icon": "mail",
+        "title": "Sample email: school or district leaders",
+        "description": "A friendly note to your principal, safety lead or district, ready to personalize.",
+        "format": "Text",
+        "button": "View & copy",
+        "href": "#email-leaders",
+        "status": ""
+      },
+      {
+        "id": "email-pto",
+        "icon": "users",
+        "title": "Sample email: PTO/PTA and other parents",
+        "description": "Ask for ten minutes on an upcoming meeting agenda.",
+        "format": "Text",
+        "button": "View & copy",
+        "href": "#email-pto",
+        "status": ""
+      },
+      {
+        "id": "graphics",
+        "icon": "image",
+        "title": "Social media graphics",
+        "description": "Square posts, stories and link previews to share #Parents4PASS.",
+        "format": "PNG set (1080 x 1080, 1080 x 1920, 1200 x 630)",
+        "button": "Download",
+        "linkKey": "socialGraphicsZip",
+        "event": "asset_download",
+        "status": "[TBD: graphics in design]"
+      }
+    ],
+    "zip": {
+      "title": "Want it all?",
+      "body": "Grab every guide, email and graphic in one download.",
+      "button": "Download everything (ZIP)",
+      "linkKey": "toolkitZip",
+      "status": "[TBD: ZIP built once assets exist]"
+    }
+  },
+
+  "emails": {
+    "eyebrow": "Sample emails",
+    "title": "Start the conversation in two minutes",
+    "intro": "Pick an email, fill in the highlighted [brackets] and send. Make it your own; a personal note always lands best.",
+    "isDraft": true,
+    "items": [
+      {
+        "id": "email-leaders",
+        "tab": "School or district leaders",
+        "audience": "To a principal, school safety lead or district administrator",
+        "subject": "A parent question about school safety planning at [School Name]",
+        "body": "Hi [Name],\n\nMy name is [Your Name], and my child [Child's Name] is in [grade] at [School Name]. Thank you for everything you and your team do to keep our students safe.\n\nI recently learned about the PASS (Partner Alliance for Safer Schools) Guidelines, a free, nonprofit framework that helps schools assess and improve their safety and security step by step. I'm not a security expert, but I wanted to ask whether our school or district has had a chance to review them.\n\nWould you be open to a short conversation, or could this be added to an upcoming meeting agenda? I'm happy to help however I can.\n\nThe Guidelines are available free at passk12.org.\n\nThank you,\n[Your Name]\n[Phone / Email]"
+      },
+      {
+        "id": "email-pto",
+        "tab": "PTO/PTA and other parents",
+        "audience": "To PTO/PTA leaders or other parents",
+        "subject": "Can we add school safety to an upcoming PTO/PTA agenda?",
+        "body": "Hi [Name],\n\nI came across a free resource called the PASS Guidelines, created by a nonprofit coalition of school administrators, law enforcement and safety professionals. It gives schools a clear, step-by-step way to look at safety and security, and it's designed to be used over time, not all at once.\n\nI'd love to share a quick overview with our group and talk about whether we'd like to ask our school leaders about it together. Could we add 10 minutes to an upcoming meeting?\n\nMore info and a parent toolkit: {{siteUrl}}\n\nThanks!\n[Your Name]"
+      }
+    ]
+  },
+
+  "social": {
+    "eyebrow": "Social media posts",
+    "title": "Share it with your circle",
+    "intro": "Copy a caption, add a graphic and post. Every share helps another parent find these tools.",
+    "isDraft": true,
+    "hashtag": "#Parents4PASS",
+    "items": [
+      {
+        "id": "awareness",
+        "label": "Awareness",
+        "text": "Did you know there's a free, nonprofit guide that helps schools plan for safety and security, step by step? It's called the PASS Guidelines, and most parents have never heard of it. I'm sharing it with my school. You can too: {{siteUrl}} #Parents4PASS"
+      },
+      {
+        "id": "just-a-parent",
+        "label": "I'm just a parent",
+        "text": "I'm not a security expert. I'm just a parent who wants my kids to be safe at school. I learned about the PASS Guidelines and found simple tools to start a conversation with our school. If you care about this too, start here: {{siteUrl}} #Parents4PASS"
+      },
+      {
+        "id": "pto-call",
+        "label": "PTO/PTA call",
+        "text": "Parents, PTO and PTA leaders: here's a free toolkit with sample emails and talking points to bring school safety into your next meeting, in a calm, productive way. {{siteUrl}} #Parents4PASS"
+      },
+      {
+        "id": "new-semester",
+        "label": "New semester (January)",
+        "text": "New semester, new conversations. One easy thing you can do this month: ask your school if they've reviewed the free PASS Guidelines. Sample email ready to go: {{siteUrl}} #Parents4PASS"
+      }
+    ]
+  },
+
+  "faqs": {
+    "eyebrow": "FAQs",
+    "title": "Questions parents ask",
+    "reviewNote": "[TBD: all answers to be reviewed against the official PASS FAQ before launch]",
+    "moreLabel": "See all FAQs at passk12.org",
+    "items": [
+      { "q": "What is PASS?", "a": "The Partner Alliance for Safer Schools is a nonprofit coalition that creates free, layered safety and security guidelines for K-12 schools." },
+      { "q": "Who created the Guidelines?", "a": "Volunteers from school administration, law enforcement and the safety and security industry, with the goal of providing unbiased guidance." },
+      { "q": "Are the Guidelines mandatory?", "a": "No. They are voluntary, though many districts use them as a benchmark." },
+      { "q": "Does PASS recommend specific products or companies?", "a": "No. The Guidelines are product-neutral and do not endorse specific products." },
+      { "q": "Does my school need to do everything in the Guidelines?", "a": "No. PASS uses tiers, from essential baseline measures (Tier 1) to the most comprehensive (Tier 4). Many districts aim for Tier 1 or 2 and build up over time." },
+      { "q": "What does \"layered security\" mean?", "a": "PASS organizes safety into five layers: district-wide, digital infrastructure, the property perimeter, the building perimeter and the classroom/interior. If one layer fails, the others still help protect students." },
+      { "q": "What does PASS not cover?", "a": "Mental health services, behavioral threat assessment, firearms policy, police staffing and tactical countermeasures. PASS points to partner organizations for those topics." },
+      { "q": "Does PASS address bullying or threats from inside the school?", "a": "Indirectly. It notes that internal threats, including bullying, need supportive procedures." },
+      { "q": "What does PASS say about school entrances?", "a": "It recommends a single point of entry during school hours, secure vestibules, camera monitoring and managing perimeter doors." },
+      { "q": "Is it OK to prop exterior doors open?", "a": "No. PASS considers propped doors a major vulnerability." },
+      { "q": "Does PASS support classroom door barricade devices?", "a": "No. PASS does not support barricade devices on interior or exterior doors." },
+      { "q": "How often should schools train and drill?", "a": "PASS recommends safety training at least annually and all-hazards, scenario-based drills with community partners." },
+      { "q": "Can PASS help my school find funding?", "a": "Yes. It helps schools identify priority needs for grant applications." },
+      { "q": "How do I contact PASS?", "a": "Email info@passk12.org or call 866-727-7512. [TBD: verify before launch]" }
+    ]
+  },
+
+  "talkingPoints": {
+    "eyebrow": "Talking points",
+    "title": "If you hear... you can say...",
+    "intro": "Conversations about school safety can bring up strong feelings. Here are calm, friendly ways to respond.",
+    "isDraft": true,
+    "hearLabel": "If you hear",
+    "sayLabel": "You can say",
+    "items": [
+      { "hear": "This is really about gun control.", "say": "This isn't a replacement for that conversation. PASS focuses on one practical piece: how buildings and procedures protect students day to day." },
+      { "hear": "Shouldn't we focus on mental health instead?", "say": "Both matter. Mental health support is essential, and PASS intentionally leaves that to partner organizations. This is one piece of a bigger puzzle." },
+      { "hear": "We can't afford all of this.", "say": "The Guidelines are tiered so schools can start with essentials and build over time. They can also help prioritize spending and support grant applications." },
+      { "hear": "Our school already has security.", "say": "That's great. PASS can help confirm what's working and spot gaps across all layers, so nothing is missed." },
+      { "hear": "Isn't this something only experts should handle?", "say": "Parents aren't being asked to be experts, just to ask good questions and share a credible, free resource." },
+      { "hear": "Isn't this a vendor trying to sell something?", "say": "PASS is a nonprofit and does not recommend specific products." }
+    ]
+  },
+
+  "webinar": {
+    "eyebrow": "Free webinar",
+    "title": "School safety for parents: a new-semester conversation",
+    "description": "Join us for a friendly, parent-focused session on the PASS Guidelines and how to start productive conversations with your school.",
+    "date": "[TBD: January 2027 date and time]",
+    "speaker": "[TBD: speaker, do not publish until confirmed]",
+    "button": "Register",
+    "href": ""
+  },
+
+  "closing": {
+    "lines": ["Learn it.", "Share it.", "Start the conversation."],
+    "summary": "Every safer school starts with someone asking the right questions.",
+    "primaryCta": "Get the toolkit",
+    "shareCta": "Share #Parents4PASS",
+    "shareText": "Free tools to help parents start informed conversations about school safety. #Parents4PASS"
+  },
+
+  "footer": {
+    "poweredBy": "Powered by SIA Women in Security Forum",
+    "passLabel": "Partner Alliance for Safer Schools (passk12.org)",
+    "blogLabel": "Read \"I'm Just a Mom\"",
+    "contactLabel": "Contact us",
+    "contactPlaceholder": "[TBD: contact email]",
+    "disclaimer": "Parents4PASS is an awareness initiative. The PASS Guidelines are published by the Partner Alliance for Safer Schools.",
+    "disclaimerNote": "[TBD: language to be approved by PASS/SIA]",
+    "backToTop": "Back to top"
+  }
+}

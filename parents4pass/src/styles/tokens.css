@@ -1,0 +1,47 @@
+/* =========================================================
+   Parents4PASS brand tokens
+   Swap these values when the final brand guide arrives.
+   Every color, font and radius on the site comes from here.
+   ========================================================= */
+:root {
+  /* Core palette */
+  --color-navy: #16264a;        /* primary: headings, header, bands */
+  --color-navy-700: #22386a;
+  --color-navy-100: #e6ebf5;
+  --color-coral: #f2665a;       /* accent: highlights, big buttons on navy */
+  --color-coral-700: #c4423a;   /* accent text on white (AA contrast) */
+  --color-coral-100: #fde7e4;
+  --color-sun: #f7c548;         /* secondary accent: small highlights */
+  --color-sun-100: #fdf3d6;
+  --color-teal: #2b8a83;        /* calm support color: "You can say" */
+  --color-teal-100: #dff1ef;
+
+  /* Neutrals */
+  --color-ink: #1d2433;         /* body text */
+  --color-muted: #535c70;       /* secondary text (AA on white and cream) */
+  --color-line: #e3ddd3;
+  --color-cream: #fbf7f1;       /* tinted section background */
+  --color-white: #ffffff;
+
+  /* Review flags (placeholders). Leave loud on purpose. */
+  --color-ph-bg: #fff3a8;
+  --color-ph-line: #b58900;
+  --color-ph-ink: #5c4400;
+
+  /* Typography */
+  --font-heading: "Nunito", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(22 38 74 / 0.06), 0 2px 8px rgb(22 38 74 / 0.05);
+  --shadow: 0 2px 4px rgb(22 38 74 / 0.05), 0 12px 32px rgb(22 38 74 / 0.08);
+
+  /* Layout */
+  --container: 1160px;
+  --container-narrow: 820px;
+  --header-h: 68px;
+}
