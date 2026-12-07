@@ -41,10 +41,12 @@ If the build fails after an edit, the error points to the file; it is almost alw
 
 ## Swapping brand assets
 
-- **Colors and fonts:** edit `src/styles/tokens.css`. Fonts load from Google Fonts in `build.mjs` (the `<link>` in the page head); replace that link if the brand uses other fonts.
-- **Logos:** drop files in `src/assets/img/` and set `logos.parents4pass` and `logos.wsf` in `config.json` (for example `"/assets/img/parents4pass-logo.svg"`). Until then a text wordmark and a yellow WSF placeholder show.
+- **Colors and fonts:** everything lives in `src/styles/tokens.css`. The font `@import` is at the top of that file, and the colors are named by role (`--brand-ink`, `--brand-orange`, `--brand-blue`, `--brand-green`, tints and neutrals). The current values are temporary, sampled from the WSF and PASS Partner lockup. Replace them with the official brand file and the whole page follows.
+- **Accent words in headings:** wrap a word in `*asterisks*` in `content.json` (for example `"Everything you need, *free* to use"`) to give it the italic accent font and color.
+- **Logo lockup:** `logos.lockupLight` (light backgrounds: header and trust strip) and `logos.lockupDark` (footer) in `config.json`. Both are transparent WebP files in `src/assets/img/`.
+- **Parents4PASS logo:** set `logos.parents4pass` once a logo file exists. Until then a text wordmark shows.
 - **Share image:** replace `src/assets/img/og-image.png` (1200 x 630).
-- **Hero photo:** the hero currently shows an illustrated placeholder. Swap the `.photo-ph` block in `build.mjs` for an `<img>` once photography is chosen.
+- **Photos:** set `hero.imageSrc` and `about.photoSrc` in `content.json` (for example `"/assets/img/hero.jpg"`). Until then an illustrated placeholder with a review flag shows.
 
 ## Links, downloads and video
 

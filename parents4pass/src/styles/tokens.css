@@ -1,47 +1,63 @@
 /* =========================================================
    Parents4PASS brand tokens
-   Swap these values when the final brand guide arrives.
-   Every color, font and radius on the site comes from here.
+   Every color, font, radius and shadow on the site comes from here.
+   When the brand guide arrives, swap the values below (and the font
+   import) and the whole page follows.
+
+   Current values are TEMPORARY, sampled from the SIA WSF and PASS
+   Partner logo lockup until the official brand file is applied.
    ========================================================= */
+
+/* Fonts: replace this import (or self-host) when the brand fonts are confirmed. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap");
+
 :root {
-  /* Core palette */
-  --color-navy: #16264a;        /* primary: headings, header, bands */
-  --color-navy-700: #22386a;
-  --color-navy-100: #e6ebf5;
-  --color-coral: #f2665a;       /* accent: highlights, big buttons on navy */
-  --color-coral-700: #c4423a;   /* accent text on white (AA contrast) */
-  --color-coral-100: #fde7e4;
-  --color-sun: #f7c548;         /* secondary accent: small highlights */
-  --color-sun-100: #fdf3d6;
-  --color-teal: #2b8a83;        /* calm support color: "You can say" */
-  --color-teal-100: #dff1ef;
+  /* ---- Brand palette ---- */
+  --brand-ink: #0b1f3a;          /* deep navy: headings, dark sections, primary buttons */
+  --brand-ink-2: #14305a;        /* lighter navy for hovers and gradients */
+  --brand-blue: #1f6fb5;         /* WSF shield blue */
+  --brand-blue-2: #007ec7;       /* PASS shield blue */
+  --brand-orange: #f36f21;       /* PASS shield orange: main accent */
+  --brand-orange-text: #b54b0c;  /* orange for small text on light backgrounds (AA) */
+  --brand-green: #00a14a;        /* PASS shield green */
+  --brand-gray: #6d6e71;         /* PASS gray */
 
-  /* Neutrals */
-  --color-ink: #1d2433;         /* body text */
-  --color-muted: #535c70;       /* secondary text (AA on white and cream) */
-  --color-line: #e3ddd3;
-  --color-cream: #fbf7f1;       /* tinted section background */
-  --color-white: #ffffff;
+  /* ---- Soft tints ---- */
+  --tint-orange: #fff1e8;
+  --tint-blue: #eaf3fb;
+  --tint-green: #e5f6ec;
+  --tint-cream: #f7f5f0;         /* warm section background */
+  --tint-sky: #f1f6fc;           /* cool section background */
 
-  /* Review flags (placeholders). Leave loud on purpose. */
-  --color-ph-bg: #fff3a8;
-  --color-ph-line: #b58900;
-  --color-ph-ink: #5c4400;
+  /* ---- Neutrals ---- */
+  --text: #1a2233;
+  --text-muted: #556074;         /* AA on white, cream and sky */
+  --line: #e4e1d9;
+  --surface: #ffffff;
 
-  /* Typography */
-  --font-heading: "Nunito", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ---- Review flags (placeholders). Loud on purpose. ---- */
+  --ph-bg: #fff3a8;
+  --ph-line: #b58900;
+  --ph-ink: #5c4400;
 
-  /* Shape and depth */
-  --radius-sm: 10px;
-  --radius: 18px;
+  /* ---- Typography ---- */
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;  /* italic accent words in headings */
+  --heading-weight: 800;
+  --heading-tracking: -0.03em;
+
+  /* ---- Shape and depth ---- */
+  --radius-sm: 12px;
+  --radius: 20px;
   --radius-lg: 28px;
+  --radius-xl: 36px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgb(22 38 74 / 0.06), 0 2px 8px rgb(22 38 74 / 0.05);
-  --shadow: 0 2px 4px rgb(22 38 74 / 0.05), 0 12px 32px rgb(22 38 74 / 0.08);
+  --shadow-sm: 0 1px 2px rgb(11 31 58 / 0.05), 0 4px 12px rgb(11 31 58 / 0.05);
+  --shadow: 0 2px 6px rgb(11 31 58 / 0.05), 0 18px 40px rgb(11 31 58 / 0.09);
+  --shadow-lg: 0 30px 80px rgb(11 31 58 / 0.18);
 
-  /* Layout */
-  --container: 1160px;
-  --container-narrow: 820px;
-  --header-h: 68px;
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --header-h: 76px;
 }

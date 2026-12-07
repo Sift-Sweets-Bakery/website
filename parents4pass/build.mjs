@@ -34,7 +34,7 @@ const fill = (s = "") => String(s).replaceAll("{{siteUrl}}", siteUrl);
 
 // Escape, then highlight [bracketed] text. TBD/PLACEHOLDER = review flag, anything else = fill-in field.
 const rich = (s = "") =>
-  esc(fill(s)).replace(/\[([^\]]+)\]/g, (_, inner) =>
+  esc(fill(s)).replace(/\*([^*\n]+)\*/g, '<em class="accent">$1</em>').replace(/\[([^\]]+)\]/g, (_, inner) =>
     /TBD|PLACEHOLDER/i.test(inner)
       ? `<span class="ph">${inner}</span>`
       : `<mark class="field">[${inner}]</mark>`
@@ -71,6 +71,11 @@ const ICON_PATHS = {
   puzzle: '<path d="M10 3h4v2.5a1.5 1.5 0 0 0 3 0V3h4v7h-2.5a1.5 1.5 0 0 0 0 3H21v8h-7v-2.5a1.5 1.5 0 0 0-3 0V21H3v-8h2.5a1.5 1.5 0 0 0 0-3H3V3h7z"/>',
   flame: '<path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.4-4.3-8.2-.4 2-1.6 3.4-3 3.9.4-3.1-.9-6.3-3.7-7.9.1 3.6-3 6.2-3 10.6C5 19.3 8 22 12 22z"/>',
   play: '<path d="M8 5v14l11-7z"/>',
+  spark: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 };
 const icon = (name, cls = "icon") =>
@@ -81,166 +86,262 @@ const p4pLogo = config.logos.parents4pass
   ? `<img src="${esc(config.logos.parents4pass)}" alt="Parents4PASS" class="logo-img">`
   : `<span class="wordmark" aria-label="Parents4PASS">Parents<span class="wordmark-4">4</span>PASS</span>`;
 
-const wsfLockup = (cls = "") =>
-  config.logos.wsf
-    ? `<span class="wsf wsf--logo ${cls}">
-        <span class="wsf-kicker">Powered by</span>
-        <img src="${esc(config.logos.wsf)}" alt="SIA Women in Security Forum" class="wsf-img" width="300" height="115">
-      </span>`
-    : `<span class="wsf ${cls}">
-        <span class="wsf-mark" aria-hidden="true">WSF</span>
-        <span class="wsf-text"><span class="wsf-kicker">Powered by</span> SIA Women in Security Forum</span>
-      </span>`;
+// "SIA Women in Security Forum | PASS Partner" lockup. Light version for light backgrounds, dark for dark.
+const lockup = (variant = "light", cls = "") => {
+  const srcPath = variant === "dark" ? config.logos.lockupDark : config.logos.lockupLight;
+  if (!srcPath) return "";
+  return `<img class="lockup ${cls}" src="${esc(srcPath)}" alt="${esc(c.trust.lockupAlt)}" width="1200" height="241" decoding="async">`;
+};
 
-const passLogo = (cls = "") =>
-  config.logos.pass
-    ? `<a class="pass-logo ${cls}" href="${esc(links.passHome)}"${ext(links.passHome)} data-label="pass_logo"><img src="${esc(config.logos.pass)}" alt="PASS: Partner Alliance for Safer Schools" width="200" height="84"></a>`
-    : "";
+// Photo slot: shows the real image once a src is set, otherwise a friendly illustrated placeholder.
+const photo = ({ src = "", alt = "", note = "", cls = "", art = "school" }) => {
+  if (src) return `<figure class="photo ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></figure>`;
+  const arts = {
+    school: `<svg class="photo-art" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+        <circle cx="318" cy="70" r="34" class="a-sun"/>
+        <path d="M70 300V160l100-64 100 64v140z" class="a-bldg"/>
+        <path d="M152 300v-62h36v62z" class="a-door"/>
+        <rect x="98" y="182" width="30" height="30" rx="5" class="a-win"/><rect x="212" y="182" width="30" height="30" rx="5" class="a-win"/>
+        <path d="M170 96V58h28l-6 8 6 8h-28" class="a-flag"/>
+        <path d="M0 292h400v8H0z" class="a-ground"/>
+        <circle cx="300" cy="226" r="14" class="a-p1"/><path d="M280 300v-36a20 20 0 0 1 40 0v36z" class="a-p1"/>
+        <circle cx="342" cy="248" r="10" class="a-p2"/><path d="M328 300v-24a14 14 0 0 1 28 0v24z" class="a-p2"/>
+      </svg>`,
+    people: `<svg class="photo-art" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+        <circle cx="70" cy="60" r="26" class="a-sun"/>
+        <circle cx="150" cy="150" r="30" class="a-p1"/><path d="M100 300v-70a50 50 0 0 1 100 0v70z" class="a-p1"/>
+        <circle cx="260" cy="140" r="30" class="a-p3"/><path d="M210 300v-72a50 50 0 0 1 100 0v72z" class="a-p3"/>
+        <circle cx="205" cy="210" r="16" class="a-p2"/><path d="M180 300v-40a25 25 0 0 1 50 0v40z" class="a-p2"/>
+      </svg>`,
+  };
+  return `<figure class="photo photo--ph ${cls}" role="img" aria-label="${esc(alt)}">${arts[art] || arts.school}${note ? `<figcaption><span class="ph">${esc(note.replace(/^\[|\]$/g, ""))}</span></figcaption>` : ""}</figure>`;
+};
+
+const eyebrow = (text, extra = "", cls = "") => `<p class="eyebrow ${cls}">${icon("spark", "icon eyebrow-icon")}<span>${esc(text)}</span>${extra}</p>`;
+const chipBtn = (label, href, { cls = "btn-primary", attrs = "", iconName = "arrow" } = {}) =>
+  `<a class="btn btn-chip ${cls}" href="${esc(href)}"${ext(href)}${attrs}><span>${esc(label)}</span><span class="btn-chip-icon" aria-hidden="true">${icon(iconName)}</span></a>`;
 
 // ---------- sections ----------
 // BASE is "" on the home page and "/" on story pages, so "#toolkit" becomes "/#toolkit" there.
 let BASE = "";
 const guidelinesHref = links.passGuidelinesPdf || links.passHome;
 
+const topbar = () => `
+<div class="topbar">
+  <div class="container topbar-inner">
+    <p>${rich(c.topbar.text)}</p>
+    <a href="${esc(guidelinesHref)}"${ext(guidelinesHref)} data-track="guidelines_download" data-label="topbar">${esc(c.topbar.link)} ${icon("arrow")}</a>
+  </div>
+</div>`;
+
 const header = () => `
 <a class="skip-link" href="#main">Skip to main content</a>
+${topbar()}
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a href="${BASE}#top" class="brand">${p4pLogo}</a>
-    ${wsfLockup("wsf--header")}
+    <span class="header-lockup">${lockup("light", "lockup--header")}</span>
     <nav class="site-nav" aria-label="On this page">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>
         ${icon("menu", "icon icon-open")}${icon("close", "icon icon-close")}<span class="visually-hidden">Menu</span>
       </button>
       <ul id="nav-list" class="nav-list" data-nav-list>
         ${c.nav.map((n) => `<li><a href="${esc(BASE + n.href)}">${esc(n.label)}</a></li>`).join("")}
-        <li class="nav-cta-item"><a class="btn btn-primary btn-sm" href="${BASE}#toolkit">${esc(c.hero.primaryCta)}</a></li>
+        <li class="nav-cta-item">${chipBtn(c.hero.primaryCta, BASE + "#toolkit", { cls: "btn-primary btn-sm" })}</li>
       </ul>
     </nav>
   </div>
 </header>`;
 
-const hero = () => `
+const hero = () => {
+  const h = c.hero;
+  return `
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">${esc(c.hero.eyebrow)}</p>
-      <h1 id="hero-title" class="hero-title">Parents<span class="hero-4">4</span>PASS</h1>
-      <p class="hero-tagline">${c.hero.taglineIsPlaceholder ? `<span class="ph-inline" title="Placeholder tagline">${esc(c.hero.tagline)}</span>` : esc(c.hero.tagline)}</p>
-      <p class="hero-support">${rich(c.hero.supporting)}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="#toolkit">${esc(c.hero.primaryCta)} ${icon("arrow")}</a>
-        <a class="btn btn-outline btn-lg" href="${esc(guidelinesHref)}"${ext(guidelinesHref)} data-track="guidelines_download" data-label="hero">${icon("download")} ${esc(c.hero.secondaryCta)}</a>
+  <div class="hero-stage">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-pill"><span class="hero-pill-dots" aria-hidden="true"><i></i><i></i><i></i></span>${h.badges.map((b) => `<span>${esc(b)}</span>`).join('<span class="dot" aria-hidden="true">·</span>')}</p>
+        <p class="hero-eyebrow">${esc(h.eyebrow)}</p>
+        <h1 id="hero-title" class="hero-title">Parents<span class="hero-4">4</span>PASS</h1>
+        <p class="hero-tagline">${h.taglineIsPlaceholder ? `<span class="ph-inline" title="Placeholder tagline">${rich(h.tagline)}</span>` : rich(h.tagline)}</p>
+        <p class="hero-support">${rich(h.supporting)}</p>
+        <div class="btn-row">
+          ${chipBtn(h.primaryCta, "#toolkit", { cls: "btn-accent btn-lg" })}
+          <a class="btn btn-glass btn-lg" href="${esc(guidelinesHref)}"${ext(guidelinesHref)} data-track="guidelines_download" data-label="hero">${icon("download")} ${esc(h.secondaryCta)}</a>
+        </div>
+        ${!links.passGuidelinesPdf ? `<p class="ph-note ph-note--sm"><span class="ph">TBD: direct Guidelines PDF link (currently goes to passk12.org)</span></p>` : ""}
       </div>
-      ${!links.passGuidelinesPdf ? `<p class="ph-note ph-note--sm"><span class="ph">TBD: direct Guidelines PDF link (currently goes to passk12.org)</span></p>` : ""}
+      <div class="hero-media">
+        ${photo({ src: h.imageSrc, alt: h.imageAlt, note: h.imageNote, cls: "photo--hero" })}
+        <div class="hero-stat" aria-hidden="true"><strong>${esc(h.statChip.value)}</strong><span>${esc(h.statChip.label)}</span></div>
+        <a class="hero-float" href="${esc(h.floatCard.href)}">
+          <span class="avatars" aria-hidden="true"><i>${icon("users")}</i><i>${icon("mail")}</i><i>${icon("share")}</i></span>
+          <span class="hero-float-text"><small>${esc(h.floatCard.kicker)}</small><strong>${esc(h.floatCard.title)}</strong></span>
+          <span class="hero-float-arrow" aria-hidden="true">${icon("arrow")}</span>
+        </a>
+      </div>
     </div>
-    <figure class="hero-media">
-      <div class="photo-ph" role="img" aria-label="${esc(c.hero.imageAlt)}">
-        <svg class="photo-ph-art" viewBox="0 0 400 320" aria-hidden="true">
-          <circle cx="320" cy="70" r="38" class="art-sun"/>
-          <path d="M60 300V150l110-70 110 70v150z" class="art-school"/>
-          <path d="M150 300v-70h40v70z" class="art-door"/>
-          <rect x="90" y="170" width="34" height="34" rx="4" class="art-window"/>
-          <rect x="216" y="170" width="34" height="34" rx="4" class="art-window"/>
-          <path d="M170 80v-36h30l-6 9 6 9h-30" class="art-flag"/>
-          <path d="M0 300h400v20H0z" class="art-ground"/>
-          <circle cx="306" cy="232" r="14" class="art-person"/><path d="M286 300v-34a20 20 0 0 1 40 0v34z" class="art-person"/>
-          <circle cx="346" cy="254" r="10" class="art-kid"/><path d="M332 300v-22a14 14 0 0 1 28 0v22z" class="art-kid"/>
-        </svg>
-      </div>
-      <figcaption>${rich(c.hero.imageNote)}</figcaption>
-    </figure>
   </div>
 </section>`;
+};
 
-const video = () => {
-  if (!config.features.showVideo) return "";
+const trust = () => `
+<section class="trust" aria-label="${esc(c.trust.label)}">
+  <div class="container"><div class="trust-inner">
+    <div class="trust-brand">
+      <p class="trust-label">${esc(c.trust.label)}</p>
+      ${lockup("light", "lockup--trust")}
+    </div>
+    <ul class="trust-items" role="list">
+      ${c.trust.items.map((t) => `<li>${icon("checkCircle")}<span>${esc(t)}</span></li>`).join("")}
+    </ul>
+  </div></div>
+</section>`;
+
+const why = () => {
+  const w = c.why;
+  const icons = ["heart", "layers", "chat"];
+  const tones = ["light", "accent", "dark"];
+  return `
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <header class="split-head">
+      <div>
+        ${eyebrow(w.eyebrow)}
+        <h2 id="why-title">${rich(w.title)}</h2>
+      </div>
+      <div>
+        <p class="lead">${rich(w.intro)}</p>
+        ${flag(w.draftNote)}
+      </div>
+    </header>
+    <ul class="feature-grid" role="list">
+      ${w.points.map((p, i) => `
+        <li class="feature feature--${tones[i % 3]}">
+          <div class="feature-body">
+            <span class="feature-icon" aria-hidden="true">${icon(icons[i % 3])}</span>
+            <h3>${esc(p.title)}</h3>
+            <p>${rich(p.body)}</p>
+          </div>
+          <a class="feature-tab" href="${esc(p.href)}">${esc(p.linkLabel)} ${icon("arrow")}</a>
+        </li>`).join("")}
+    </ul>
+  </div>
+</section>`;
+};
+
+const videoSlot = () => {
+  if (!config.features.showVideo) return photo({ alt: c.about.photoAlt, art: "people", cls: "photo--wide" });
   const v = config.video;
-  const player = v.src
-    ? `<video class="video" controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ""}>
+  return v.src
+    ? `<div class="collage-video"><video class="video" controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ""}>
          <source src="${esc(v.src)}" type="video/mp4">
          ${v.captions ? `<track kind="captions" src="${esc(v.captions)}" srclang="en" label="English" default>` : ""}
          Your browser can't play this video.
-       </video>`
-    : `<div class="video video-ph">${icon("play", "icon video-ph-icon")}<span>${rich(c.why.video.placeholder)}</span></div>`;
-  return `
-    <div class="video-block">
-      <div class="video-copy">
-        <h3>${esc(c.why.video.title)}</h3>
-        <p>${rich(c.why.video.caption)}</p>
-        <a class="text-link" href="${esc(links.imJustAMomBlog)}"${ext(links.imJustAMomBlog)}>${esc(c.footer.blogLabel)} ${icon("arrow")}</a>
-      </div>
-      ${player}
-    </div>`;
+       </video></div>`
+    : `<div class="collage-video video-ph">
+         <span class="video-ph-play" aria-hidden="true">${icon("play")}</span>
+         <span class="video-ph-title">${esc(c.why.video.title)}</span>
+         <span class="ph">${esc(c.why.video.placeholder.replace(/^\[|\]$/g, ""))}</span>
+       </div>`;
 };
 
-const why = () => `
-<section class="section" id="why" aria-labelledby="why-title">
+const about = () => {
+  const a = c.about;
+  return `
+<section class="section section-tint" id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="collage">
+      ${videoSlot()}
+      <div class="collage-stat">
+        <span class="collage-stat-icon" aria-hidden="true">${icon("checkCircle")}</span>
+        <strong>${esc(a.stat.value)}</strong>
+        <span>${esc(a.stat.label)}</span>
+      </div>
+      ${photo({ src: a.photoSrc, alt: a.photoAlt, note: a.photoNote, art: "people", cls: "photo--collage" })}
+    </div>
+    <div class="about-copy">
+      ${eyebrow(a.eyebrow)}
+      <h2 id="about-title">${rich(a.title)}</h2>
+      <p class="lead">${rich(a.body)}</p>
+      <div class="about-actions">
+        ${chipBtn(a.cta, links.passHome, { cls: "btn-outline", attrs: ' data-label="about_pass"' })}
+        ${config.logos.pass ? `<a class="about-logo" href="${esc(links.passHome)}"${ext(links.passHome)} data-label="pass_logo"><img src="${esc(config.logos.pass)}" alt="PASS: Partner Alliance for Safer Schools" width="200" height="84"></a>` : ""}
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card">
+          <h3>${esc(a.layersTitle)}</h3>
+          <ol class="layer-list">${a.layers.map((l, i) => `<li><span aria-hidden="true">${i + 1}</span>${esc(l)}</li>`).join("")}</ol>
+        </div>
+        <div class="mini-card">
+          <h3>${esc(a.tiersTitle)}</h3>
+          <div class="tier-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p>${rich(a.tiersBody)}</p>
+          <ul class="tag-list" role="list">${a.chips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        </div>
+      </div>
+      <p class="about-blog">${rich(c.why.video.caption)} <a class="text-link" href="${esc(links.imJustAMomBlog)}"${ext(links.imJustAMomBlog)}>${esc(c.footer.blogLabel)} ${icon("arrow")}</a></p>
+    </div>
+  </div>
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.why.eyebrow)}</p>
-      <h2 id="why-title">${esc(c.why.title)}</h2>
-      <p class="lead">${rich(c.why.intro)}</p>
-      ${flag(c.why.draftNote)}
-    </header>
-    <ul class="point-grid" role="list">
-      ${c.why.points.map((p, i) => `
-        <li class="point">
-          <span class="point-num" aria-hidden="true">0${i + 1}</span>
-          <h3>${esc(p.title)}</h3>
-          <p>${rich(p.body)}</p>
-        </li>`).join("")}
-    </ul>
-    ${config.logos.pass ? `<div class="about-pass">${passLogo()}<p>${rich(c.why.about.text)} <a class="text-link" href="${esc(links.passHome)}"${ext(links.passHome)}>${esc(c.why.about.link)} ${icon("arrow")}</a></p></div>` : ""}
     <aside class="callout" aria-label="${esc(c.why.callout.title)}">
-      ${icon("flame", "icon callout-icon")}
+      <span class="callout-icon" aria-hidden="true">${icon("flame")}</span>
       <div>
         <h3>${esc(c.why.callout.title)}</h3>
         <p>${rich(c.why.callout.body)}</p>
         ${flag(c.why.callout.note)}
       </div>
     </aside>
-    ${video()}
   </div>
 </section>`;
+};
 
 const puzzle = () => `
-<section class="band band-puzzle" aria-labelledby="puzzle-title">
-  <div class="container band-inner">
-    ${icon("puzzle", "icon band-icon")}
-    <div>
-      <p class="eyebrow eyebrow-light">${esc(c.puzzle.eyebrow)}</p>
-      <h2 id="puzzle-title">${esc(c.puzzle.title)}</h2>
+<section class="puzzle" aria-labelledby="puzzle-title">
+  <div class="container">
+    <div class="puzzle-stage">
+      <div class="puzzle-orb" aria-hidden="true">${icon("puzzle")}</div>
+      ${eyebrow(c.puzzle.eyebrow, "", "eyebrow--dark")}
+      <h2 id="puzzle-title">${rich(c.puzzle.title)}</h2>
       <p>${rich(c.puzzle.body)}</p>
     </div>
   </div>
 </section>`;
 
-const getStarted = () => `
-<section class="section section-tint" id="get-started" aria-labelledby="gs-title">
+const getStarted = () => {
+  const g = c.getStarted;
+  const icons = ["book", "mail", "users", "share"];
+  return `
+<section class="section" id="get-started" aria-labelledby="gs-title">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.getStarted.eyebrow)}</p>
-      <h2 id="gs-title">${esc(c.getStarted.title)}</h2>
+    <header class="center-head">
+      ${eyebrow(g.eyebrow)}
+      <h2 id="gs-title">${rich(g.title)}</h2>
+      ${g.intro ? `<p class="lead">${rich(g.intro)}</p>` : ""}
     </header>
-    <ol class="steps">
-      ${c.getStarted.steps.map((s, i) => `
-        <li class="step">
-          <span class="step-num" aria-hidden="true">${i + 1}</span>
+    <ol class="journey">
+      ${g.steps.map((s, i) => `
+        <li class="journey-step${i === 1 ? " journey-step--featured" : ""}">
+          ${i === 1 ? '<span class="journey-deco" aria-hidden="true"></span>' : ""}
+          <span class="journey-icon" aria-hidden="true">${icon(icons[i % 4])}</span>
+          <span class="journey-num">Step ${i + 1}</span>
           <h3>${esc(s.title)}</h3>
           <p>${rich(s.body)}</p>
+          ${i === 1 ? `<a class="journey-link" href="#emails">See the sample emails ${icon("arrow")}</a>` : ""}
         </li>`).join("")}
     </ol>
     <div class="contacts">
-      <h3>${esc(c.getStarted.contactsTitle)}</h3>
+      <h3>${esc(g.contactsTitle)}</h3>
       <ul class="chips" role="list">
-        ${c.getStarted.contacts.map((x) => `<li class="chip">${esc(x)}</li>`).join("")}
+        ${g.contacts.map((x) => `<li class="chip">${esc(x)}</li>`).join("")}
       </ul>
     </div>
   </div>
 </section>`;
+};
 
-const assetButton = (card) => {
+const assetButton = (card, cls = "btn-primary") => {
   if (card.href) {
     return `<a class="btn btn-secondary" href="${esc(card.href)}" data-track="toolkit_view" data-label="${esc(card.id)}">${esc(card.button)} ${icon("arrow")}</a>`;
   }
@@ -248,30 +349,34 @@ const assetButton = (card) => {
   // PASS PDFs fall back to passk12.org until direct links arrive; other assets show as "coming soon".
   if (href || card.id === "guidelines" || card.id === "checklist") {
     const h = href || links.passHome;
-    return `<a class="btn btn-primary" href="${esc(h)}"${ext(h)} ${href ? "download" : ""} data-track="${esc(card.event || "asset_download")}" data-label="${esc(card.id)}">${icon("download")} ${esc(card.button)}</a>`;
+    return `<a class="btn ${cls}" href="${esc(h)}"${ext(h)} ${href ? "download" : ""} data-track="${esc(card.event || "asset_download")}" data-label="${esc(card.id)}">${icon("download")} ${esc(card.button)}</a>`;
   }
   return `<button class="btn btn-disabled" type="button" disabled>${icon("download")} Coming soon</button>`;
 };
 
 const toolkit = () => `
-<section class="section" id="toolkit" aria-labelledby="toolkit-title">
+<section class="section section-tint" id="toolkit" aria-labelledby="toolkit-title">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.toolkit.eyebrow)}</p>
-      <h2 id="toolkit-title">${esc(c.toolkit.title)}</h2>
+    <header class="split-head">
+      <div>
+        ${eyebrow(c.toolkit.eyebrow)}
+        <h2 id="toolkit-title">${rich(c.toolkit.title)}</h2>
+      </div>
       <p class="lead">${rich(c.toolkit.intro)}</p>
     </header>
     <ul class="card-grid" role="list">
-      ${c.toolkit.cards.map((card) => `
-        <li class="asset-card">
-          <div class="asset-preview asset-preview--${esc(card.icon)}">${icon(card.icon, "icon asset-icon")}</div>
+      ${c.toolkit.cards.map((card, i) => `
+        <li class="asset-card${i === 0 ? " asset-card--featured" : ""}">
+          <div class="asset-top">
+            <span class="asset-icon asset-icon--${esc(card.icon)}" aria-hidden="true">${icon(card.icon)}</span>
+            <p class="asset-meta"><span class="visually-hidden">Format: </span>${esc(card.format)}</p>
+          </div>
           <div class="asset-body">
             <h3>${esc(card.title)}</h3>
             <p>${rich(card.description)}</p>
-            <p class="asset-meta"><span class="visually-hidden">Format: </span>${esc(card.format)}</p>
             ${card.status ? `<p class="ph-note ph-note--sm">${rich(card.status)}</p>` : ""}
           </div>
-          <div class="asset-action">${assetButton(card)}</div>
+          <div class="asset-action">${assetButton(card, i === 0 ? "btn-accent" : "btn-primary")}</div>
         </li>`).join("")}
     </ul>
     <div class="zip-band">
@@ -291,20 +396,21 @@ const mailto = (e) =>
   `mailto:?subject=${encodeURIComponent(fill(e.subject))}&body=${encodeURIComponent(fill(e.body))}`;
 
 const emails = () => `
-<section class="section section-tint" id="emails" aria-labelledby="emails-title">
-  <div class="container container-narrow">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.emails.eyebrow)} ${draft(c.emails.isDraft)}</p>
-      <h2 id="emails-title">${esc(c.emails.title)}</h2>
+<section class="section" id="emails" aria-labelledby="emails-title">
+  <div class="container emails-grid">
+    <header class="emails-head">
+      ${eyebrow(c.emails.eyebrow, draft(c.emails.isDraft))}
+      <h2 id="emails-title">${rich(c.emails.title)}</h2>
       <p class="lead">${rich(c.emails.intro)}</p>
     </header>
     <div class="tabs" data-tabs>
       <div class="tab-list" role="tablist" aria-label="Sample emails" hidden data-tablist>
         ${c.emails.items.map((e, i) => `
-          <button class="tab" role="tab" type="button" id="tab-${esc(e.id)}" aria-controls="${esc(e.id)}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(e.tab)}</button>`).join("")}
+          <button class="tab" role="tab" type="button" id="tab-${esc(e.id)}" aria-controls="${esc(e.id)}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${icon(i === 0 ? "mail" : "users")}<span>${esc(e.tab)}</span></button>`).join("")}
       </div>
       ${c.emails.items.map((e) => `
         <article class="email-card" id="${esc(e.id)}" role="tabpanel" aria-labelledby="tab-${esc(e.id)}" tabindex="0">
+          <div class="email-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
           <p class="email-audience">${esc(e.audience)}</p>
           <div class="email-subject"><span class="email-label">Subject</span> ${rich(e.subject)}</div>
           <div class="email-body">${paras(e.body)}</div>
@@ -318,20 +424,24 @@ const emails = () => `
 </section>`;
 
 const social = () => `
-<section class="section" id="social" aria-labelledby="social-title">
+<section class="section section-sky" id="social" aria-labelledby="social-title">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.social.eyebrow)} ${draft(c.social.isDraft)}</p>
-      <h2 id="social-title">${esc(c.social.title)}</h2>
+    <header class="center-head">
+      ${eyebrow(c.social.eyebrow, draft(c.social.isDraft))}
+      <h2 id="social-title">${rich(c.social.title)}</h2>
       <p class="lead">${rich(c.social.intro)}</p>
     </header>
     <ul class="caption-grid" role="list">
       ${c.social.items.map((s) => `
         <li class="caption-card">
-          <p class="caption-label">${esc(s.label)}</p>
+          <div class="post-head">
+            <span class="post-avatar" aria-hidden="true">${icon("users")}</span>
+            <span><strong>${esc(c.social.postName)}</strong><small>${esc(c.social.postHandle)}</small></span>
+            <span class="caption-label">${esc(s.label)}</span>
+          </div>
           <p class="caption-text">${rich(s.text).replace(/#Parents4PASS/g, '<span class="hashtag">#Parents4PASS</span>')}</p>
           <div class="caption-actions">
-            <button class="btn btn-secondary btn-sm" type="button" data-copy="${esc(s.id)}" data-label="caption_${esc(s.id)}">${icon("copy")} <span data-copy-label>Copy caption</span></button>
+            <button class="btn btn-primary btn-sm" type="button" data-copy="${esc(s.id)}" data-label="caption_${esc(s.id)}">${icon("copy")} <span data-copy-label>Copy caption</span></button>
             ${links.socialGraphicsZip
               ? `<a class="btn btn-ghost btn-sm" href="${esc(links.socialGraphicsZip)}" download data-track="asset_download" data-label="graphics_${esc(s.id)}">${icon("image")} Graphic</a>`
               : `<span class="ph ph-sm">Graphic TBD</span>`}
@@ -342,30 +452,34 @@ const social = () => `
 </section>`;
 
 const talking = () => `
-<section class="section section-tint" id="talking-points" aria-labelledby="tp-title">
+<section class="section" id="talking-points" aria-labelledby="tp-title">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.talkingPoints.eyebrow)} ${draft(c.talkingPoints.isDraft)}</p>
-      <h2 id="tp-title">${esc(c.talkingPoints.title)}</h2>
+    <header class="split-head">
+      <div>
+        ${eyebrow(c.talkingPoints.eyebrow, draft(c.talkingPoints.isDraft))}
+        <h2 id="tp-title">${rich(c.talkingPoints.title)}</h2>
+      </div>
       <p class="lead">${rich(c.talkingPoints.intro)}</p>
     </header>
     <ul class="tp-grid" role="list">
       ${c.talkingPoints.items.map((t) => `
         <li class="tp-card">
-          <p class="tp-hear"><span class="tp-label">${esc(c.talkingPoints.hearLabel)}</span>“${rich(t.hear)}”</p>
-          <p class="tp-say"><span class="tp-label tp-label--say">${esc(c.talkingPoints.sayLabel)}</span>${rich(t.say)}</p>
+          <p class="tp-hear"><span class="tp-label">${icon("chat")} ${esc(c.talkingPoints.hearLabel)}</span>“${rich(t.hear)}”</p>
+          <p class="tp-say"><span class="tp-label tp-label--say">${icon("heart")} ${esc(c.talkingPoints.sayLabel)}</span>${rich(t.say)}</p>
         </li>`).join("")}
     </ul>
   </div>
 </section>`;
 
 const faqs = () => `
-<section class="section" id="faqs" aria-labelledby="faq-title">
-  <div class="container container-narrow">
-    <header class="section-head">
-      <p class="eyebrow">${esc(c.faqs.eyebrow)}</p>
-      <h2 id="faq-title">${esc(c.faqs.title)}</h2>
+<section class="section section-tint" id="faqs" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <header class="faq-head">
+      ${eyebrow(c.faqs.eyebrow)}
+      <h2 id="faq-title">${rich(c.faqs.title)}</h2>
+      ${c.faqs.intro ? `<p class="lead">${rich(c.faqs.intro)}</p>` : ""}
       ${flag(c.faqs.reviewNote)}
+      <p class="faq-more"><a class="text-link" href="${esc(links.passFaqs)}"${ext(links.passFaqs)}>${esc(c.faqs.moreLabel)} ${icon("arrow")}</a></p>
     </header>
     <div class="faq-list">
       ${c.faqs.items.map((f) => `
@@ -374,7 +488,6 @@ const faqs = () => `
           <div class="faq-answer"><p>${rich(f.a)}</p></div>
         </details>`).join("")}
     </div>
-    <p class="faq-more"><a class="text-link" href="${esc(links.passFaqs)}"${ext(links.passFaqs)}>${esc(c.faqs.moreLabel)} ${icon("arrow")}</a></p>
   </div>
 </section>`;
 
@@ -385,15 +498,15 @@ const webinar = () => {
 <section class="section" id="webinar" aria-labelledby="webinar-title">
   <div class="container">
     <div class="webinar-card">
-      ${icon("calendar", "icon webinar-icon")}
+      <span class="webinar-icon" aria-hidden="true">${icon("calendar")}</span>
       <div>
-        <p class="eyebrow">${esc(w.eyebrow)}</p>
-        <h2 id="webinar-title">${esc(w.title)}</h2>
+        ${eyebrow(w.eyebrow)}
+        <h2 id="webinar-title">${rich(w.title)}</h2>
         <p>${rich(w.description)}</p>
         <p class="webinar-meta">${rich(w.date)}<br>${rich(w.speaker)}</p>
       </div>
       ${w.href
-        ? `<a class="btn btn-accent btn-lg" href="${esc(w.href)}"${ext(w.href)} data-track="webinar_register">${esc(w.button)}</a>`
+        ? chipBtn(w.button, w.href, { cls: "btn-accent btn-lg", attrs: ' data-track="webinar_register"' })
         : `<button class="btn btn-disabled btn-lg" type="button" disabled>${esc(w.button)} (link TBD)</button>`}
     </div>
   </div>
@@ -402,36 +515,59 @@ const webinar = () => {
 
 const closing = () => `
 <section class="closing" aria-labelledby="closing-title">
-  <div class="container closing-inner">
-    <h2 id="closing-title" class="closing-lines">${c.closing.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2>
-    <p class="closing-summary">${rich(c.closing.summary)}</p>
-    <div class="btn-row btn-row--center">
-      <a class="btn btn-accent btn-lg" href="#toolkit">${esc(c.closing.primaryCta)} ${icon("arrow")}</a>
-      <button class="btn btn-light btn-lg" type="button" data-share>${icon("share")} <span data-share-label>${esc(c.closing.shareCta)}</span></button>
+  <div class="container">
+    <div class="closing-card">
+      <div class="closing-orb" aria-hidden="true"></div>
+      <h2 id="closing-title" class="closing-lines">${c.closing.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h2>
+      <p class="closing-summary">${rich(c.closing.summary)}</p>
+      <div class="btn-row btn-row--center">
+        ${chipBtn(c.closing.primaryCta, "#toolkit", { cls: "btn-primary btn-lg" })}
+        <button class="btn btn-outline btn-lg" type="button" data-share>${icon("share")} <span data-share-label>${esc(c.closing.shareCta)}</span></button>
+      </div>
     </div>
   </div>
 </section>`;
 
 const footer = () => `
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a href="${BASE}#top" class="brand brand--light">${p4pLogo}</a>
-      <div class="footer-logos">${wsfLockup("wsf--footer")}${passLogo("pass-logo--footer")}</div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="${BASE}#top" class="brand brand--light">${p4pLogo}</a>
+        <p>${rich(c.hero.supporting)}</p>
+      </div>
+      <div class="footer-lockup">
+        <p class="trust-label">${esc(c.trust.label)}</p>
+        ${lockup("dark", "lockup--footer")}
+      </div>
     </div>
-    <ul class="footer-links" role="list">
-      <li><a href="${esc(links.passHome)}"${ext(links.passHome)}>${esc(c.footer.passLabel)}</a></li>
-      <li><a href="${esc(links.imJustAMomBlog)}"${ext(links.imJustAMomBlog)}>${esc(c.footer.blogLabel)}</a></li>
-      <li>${links.contactEmail
-        ? `<a href="mailto:${esc(links.contactEmail)}">${esc(c.footer.contactLabel)}</a>`
-        : `${esc(c.footer.contactLabel)}: <span class="ph">${esc(c.footer.contactPlaceholder.replace(/[[\]]/g, ""))}</span>`}</li>
-    </ul>
-    <div class="footer-legal">
-      <p>${rich(c.footer.disclaimer)}</p>
-      ${flag(c.footer.disclaimerNote)}
+    <div class="footer-grid">
+      <nav aria-label="Footer">
+        <h2 class="footer-title">On this page</h2>
+        <ul class="footer-links" role="list">
+          ${c.nav.map((n) => `<li><a href="${esc(BASE + n.href)}">${esc(n.label)}</a></li>`).join("")}
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Resources</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="${esc(links.passHome)}"${ext(links.passHome)}>${esc(c.footer.passLabel)}</a></li>
+          <li><a href="${esc(links.imJustAMomBlog)}"${ext(links.imJustAMomBlog)}>${esc(c.footer.blogLabel)}</a></li>
+          <li>${links.contactEmail
+            ? `<a href="mailto:${esc(links.contactEmail)}">${esc(c.footer.contactLabel)}</a>`
+            : `${esc(c.footer.contactLabel)}: <span class="ph">${esc(c.footer.contactPlaceholder.replace(/[[\]]/g, ""))}</span>`}</li>
+        </ul>
+      </div>
+      <div class="footer-legal">
+        <h2 class="footer-title">About this site</h2>
+        <p>${rich(c.footer.disclaimer)}</p>
+        ${flag(c.footer.disclaimerNote)}
+      </div>
+    </div>
+    <div class="footer-bottom">
       <p>&copy; ${new Date().getFullYear()} Parents4PASS &middot; #Parents4PASS</p>
+      <a class="back-to-top" href="#main">${icon("up")} ${esc(c.footer.backToTop)}</a>
     </div>
-    <a class="back-to-top" href="#main">${icon("up")} ${esc(c.footer.backToTop)}</a>
   </div>
 </footer>`;
 
@@ -529,9 +665,11 @@ const stories = () => {
   return `
 <section class="section" id="stories" aria-labelledby="stories-title">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">${esc(S.eyebrow)}</p>
-      <h2 id="stories-title">${esc(S.title)}</h2>
+    <header class="split-head">
+      <div>
+        ${eyebrow(S.eyebrow)}
+        <h2 id="stories-title">${rich(S.title)}</h2>
+      </div>
       <p class="lead">${rich(S.intro)}</p>
     </header>
     ${posts.length ? `<ul class="story-grid" role="list">${posts.map(storyCard).join("")}</ul>` : ""}
@@ -598,7 +736,7 @@ const shell = ({ title, description, path = "/", type = "website", body, noindex
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(siteUrl + path)}">
   ${noindex ? '<meta name="robots" content="noindex">' : ""}
-  <meta name="theme-color" content="#16264a">
+  <meta name="theme-color" content="#0b1f3a">
 
   <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="Parents4PASS">
@@ -617,7 +755,6 @@ const shell = ({ title, description, path = "/", type = "website", body, noindex
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/main.css">
   ${gaSnippet}
@@ -642,7 +779,7 @@ BASE = "";
 const html = shell({
   title: seo.title,
   description: seo.description,
-  body: [hero(), why(), puzzle(), getStarted(), toolkit(), emails(), social(), talking(), stories(), faqs(), webinar(), closing()].join("\n"),
+  body: [hero(), trust(), why(), about(), puzzle(), getStarted(), toolkit(), emails(), social(), talking(), stories(), faqs(), webinar(), closing()].join("\n"),
   extraJson: json("copy-data", copyData) + "\n" + json("share-data", { url: siteUrl + "/", text: c.closing.shareText, title: "Parents4PASS" }),
 });
 

@@ -20,6 +20,8 @@
   },
   "logos": {
     "parents4pass": "",
+    "lockupLight": "/assets/img/lockup-light.webp",
+    "lockupDark": "/assets/img/lockup-dark.webp",
     "wsf": "/assets/img/wsf-logo.png",
     "pass": "/assets/img/pass-logo.svg"
   },
