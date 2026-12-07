@@ -121,6 +121,31 @@ const eyebrow = (text, extra = "", cls = "") => `<p class="eyebrow ${cls}">${ico
 const chipBtn = (label, href, { cls = "btn-primary", attrs = "", iconName = "arrow" } = {}) =>
   `<a class="btn btn-chip ${cls}" href="${esc(href)}"${ext(href)}${attrs}><span>${esc(label)}</span><span class="btn-chip-icon" aria-hidden="true">${icon(iconName)}</span></a>`;
 
+
+// ---------- social share buttons (personal TikTok, Instagram, Facebook) ----------
+const BRAND_ICONS = {
+  facebook: '<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.6v3h2.6V21z"/>',
+  instagram: '<path fill-rule="evenodd" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7zM12 7.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zm0 1.8a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM17 5.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>',
+  tiktok: '<path d="M16.6 3c.4 2.1 1.8 3.7 3.9 4v3.1a7 7 0 0 1-3.9-1.2v6.4a5.6 5.6 0 1 1-5.6-5.6l.8.1v3.2l-.8-.1a2.4 2.4 0 1 0 2.4 2.4V3z"/>',
+};
+const brandIcon = (name) =>
+  `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">${BRAND_ICONS[name] || ""}</svg>`;
+const fbShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(siteUrl + "/")}`;
+
+// key = which caption (from copyData) gets copied when a platform button is used.
+const shareBar = (key, { compact = false, label = c.social.shareLabel } = {}) => {
+  const P = c.social.platforms;
+  const btn = (id) => {
+    const inner = `${brandIcon(id)}<span class="${compact ? "visually-hidden" : ""}">${compact ? `Share to ${esc(P[id].name)}` : esc(P[id].name)}</span>`;
+    const data = ` data-share-platform="${id}" data-copy-key="${esc(key)}" data-toast="${esc(P[id].toast)}"`;
+    const title = compact ? ` title="Share to ${esc(P[id].name)}"` : "";
+    return id === "facebook"
+      ? `<a class="share-btn share-btn--${id}" href="${esc(fbShareUrl)}" target="_blank" rel="noopener"${title}${data}>${inner}</a>`
+      : `<button class="share-btn share-btn--${id}" type="button"${title}${data}>${inner}</button>`;
+  };
+  return `<div class="share-bar${compact ? " share-bar--compact" : ""}">${label ? `<span class="share-bar-label">${esc(label)}</span>` : ""}${["tiktok", "instagram", "facebook"].map(btn).join("")}</div>`;
+};
+
 // ---------- sections ----------
 // BASE is "" on the home page and "/" on story pages, so "#toolkit" becomes "/#toolkit" there.
 let BASE = "";
@@ -442,11 +467,19 @@ const social = () => `
           <p class="caption-text">${rich(s.text).replace(/#Parents4PASS/g, '<span class="hashtag">#Parents4PASS</span>')}</p>
           <div class="caption-actions">
             <button class="btn btn-primary btn-sm" type="button" data-copy="${esc(s.id)}" data-label="caption_${esc(s.id)}">${icon("copy")} <span data-copy-label>Copy caption</span></button>
+            ${shareBar(s.id, { compact: true, label: "" })}
+          </div>
+          <div class="caption-graphic">
             ${links.socialGraphicsZip
-              ? `<a class="btn btn-ghost btn-sm" href="${esc(links.socialGraphicsZip)}" download data-track="asset_download" data-label="graphics_${esc(s.id)}">${icon("image")} Graphic</a>`
+              ? `<a class="text-link" href="${esc(links.socialGraphicsZip)}" download data-track="asset_download" data-label="graphics_${esc(s.id)}">${icon("image")} Download the graphic</a>`
               : `<span class="ph ph-sm">Graphic TBD</span>`}
           </div>
         </li>`).join("")}
+      ${c.social.tip ? `<li class="caption-card caption-tip">
+          <span class="caption-tip-icon" aria-hidden="true">${icon("heart")}</span>
+          <h3>${esc(c.social.tip.title)}</h3>
+          <ul class="tick-list">${c.social.tip.items.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>
+        </li>` : ""}
     </ul>
   </div>
 </section>`;
@@ -522,7 +555,11 @@ const closing = () => `
       <p class="closing-summary">${rich(c.closing.summary)}</p>
       <div class="btn-row btn-row--center">
         ${chipBtn(c.closing.primaryCta, "#toolkit", { cls: "btn-primary btn-lg" })}
-        <button class="btn btn-outline btn-lg" type="button" data-share>${icon("share")} <span data-share-label>${esc(c.closing.shareCta)}</span></button>
+      </div>
+      <div class="closing-share">
+        <p class="closing-share-title">${esc(c.closing.shareTitle)}</p>
+        ${shareBar("share-default", { label: "" })}
+        <button class="btn btn-ghost btn-sm" type="button" data-share>${icon("share")} <span data-share-label>${esc(c.closing.shareCta)}</span></button>
       </div>
     </div>
   </div>
@@ -714,6 +751,7 @@ const thanksPage = () => `
 const copyData = {};
 c.emails.items.forEach((e) => (copyData[e.id] = `Subject: ${fill(e.subject)}\n\n${fill(e.body)}`));
 c.social.items.forEach((s) => (copyData[s.id] = fill(s.text)));
+copyData["share-default"] = fill(c.closing.shareText);
 
 // ---------- analytics ----------
 const gaId = config.ga4MeasurementId;
@@ -780,7 +818,7 @@ const html = shell({
   title: seo.title,
   description: seo.description,
   body: [hero(), trust(), why(), about(), puzzle(), getStarted(), toolkit(), emails(), social(), talking(), stories(), faqs(), webinar(), closing()].join("\n"),
-  extraJson: json("copy-data", copyData) + "\n" + json("share-data", { url: siteUrl + "/", text: c.closing.shareText, title: "Parents4PASS" }),
+  extraJson: json("copy-data", copyData) + "\n" + json("share-data", { url: siteUrl + "/", text: fill(c.closing.shareText), title: "Parents4PASS" }),
 });
 
 // Story pages (only for stories hosted here, not ones that link elsewhere) and the form's thank-you page

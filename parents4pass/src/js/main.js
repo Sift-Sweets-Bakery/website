@@ -85,10 +85,40 @@
       if (navigator.share) {
         navigator.share({ title: shareData.title, text: shareData.text, url: shareData.url }).catch(function () {});
       } else {
-        copyText(shareData.text + " " + shareData.url).then(function () {
+        var t = shareData.text.indexOf(shareData.url.replace(/\/$/, "")) > -1 ? shareData.text : shareData.text + " " + shareData.url;
+        copyText(t).then(function () {
           showToast("Link copied! Share it with #Parents4PASS");
         });
       }
+    });
+  });
+
+  /* ---------- personal TikTok / Instagram / Facebook sharing ----------
+     Instagram and TikTok have no web link that pre-fills a post, so we copy the caption
+     and tell the parent to paste it. On phones the native share sheet opens as well,
+     which lists those apps. Facebook copies the caption and opens its share window. */
+  var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  document.querySelectorAll("[data-share-platform]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      var platform = el.dataset.sharePlatform;
+      var text = copyData[el.dataset.copyKey] || shareData.text;
+      track("share_click", { method: platform, label: el.dataset.copyKey });
+      var done = function () { showToast(el.dataset.toast || "Caption copied!"); };
+      if (platform === "facebook") {
+        copyText(text).then(done, function () {});
+        return; // the link itself opens Facebook's share window
+      }
+      e.preventDefault();
+      copyText(text).then(function () {
+        done();
+        if (isTouch && navigator.share) {
+          setTimeout(function () {
+            navigator.share({ text: text }).catch(function () {});
+          }, 400);
+        }
+      }, function () {
+        showToast("Couldn't copy. Please select the caption and copy it.");
+      });
     });
   });
 

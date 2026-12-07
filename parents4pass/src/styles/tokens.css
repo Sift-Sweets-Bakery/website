@@ -1,38 +1,57 @@
 /* =========================================================
    Parents4PASS brand tokens
    Every color, font, radius and shadow on the site comes from here.
-   When the brand guide arrives, swap the values below (and the font
-   import) and the whole page follows.
 
-   Current values are TEMPORARY, sampled from the SIA WSF and PASS
-   Partner logo lockup until the official brand file is applied.
+   Source: "SIA Women in Security Forum + PASS Partner: Colors and Fonts".
+   Colors were sampled from the logo files and fonts are visual matches,
+   so confirm against official brand files before final print work.
    ========================================================= */
 
-/* Fonts: replace this import (or self-host) when the brand fonts are confirmed. */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap");
+/* Free font matches from the brand notes:
+   Inter (WSF heavy/light grotesque), Playfair Display (PASS serif),
+   Oswald (PASS "PARTNER" condensed sans). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Oswald:wght@500;600&display=swap");
 
 :root {
-  /* ---- Brand palette ---- */
-  --brand-ink: #0b1f3a;          /* deep navy: headings, dark sections, primary buttons */
-  --brand-ink-2: #14305a;        /* lighter navy for hovers and gradients */
-  --brand-blue: #1f6fb5;         /* WSF shield blue */
-  --brand-blue-2: #007ec7;       /* PASS shield blue */
-  --brand-orange: #f36f21;       /* PASS shield orange: main accent */
-  --brand-orange-text: #b54b0c;  /* orange for small text on light backgrounds (AA) */
-  --brand-green: #00a14a;        /* PASS shield green */
-  --brand-gray: #6d6e71;         /* PASS gray */
+  /* ---- SIA Women in Security Forum ---- */
+  --wsf-navy: #0a1f40;           /* "WOMEN", "SECURITY", "SIA" */
+  --wsf-blue: #0063a8;           /* shield, "IN", "FORUM" */
+  --wsf-green: #1a8c46;          /* SIA swoosh */
+  --wsf-blue-on-dark: #3d8fd1;   /* adapted tint for dark backgrounds */
+  --wsf-green-on-dark: #3db563;
+
+  /* ---- PASS Partner ---- */
+  --pass-black: #000000;
+  --pass-gray: #6d6e70;
+  --pass-orange: #f47021;
+  --pass-blue: #007fc6;
+  --pass-green: #0ea249;
+
+  /* ---- Roles used by the page ---- */
+  --brand-ink: var(--wsf-navy);       /* headings, dark sections, primary buttons */
+  --brand-ink-2: #13305d;             /* lighter navy for hovers and gradients */
+  --brand-blue: var(--wsf-blue);      /* links, accent words, featured cards */
+  --brand-blue-2: var(--pass-blue);
+  --brand-orange: var(--pass-orange); /* main accent: CTAs, highlights */
+  --brand-orange-text: #b54b0c;       /* orange for small text on light backgrounds (AA) */
+  --brand-orange-on-dark: #ffad7a;    /* accent words on navy */
+  --brand-green: var(--pass-green);   /* icons, ticks, decorative */
+  --brand-green-deep: #157a3c;        /* WSF green deepened so white text passes AA */
+  --brand-gray: var(--pass-gray);
+  --divider: #a7a9ac;                 /* lockup divider on light */
+  --divider-dark: #6b7280;            /* lockup divider on dark */
 
   /* ---- Soft tints ---- */
-  --tint-orange: #fff1e8;
-  --tint-blue: #eaf3fb;
-  --tint-green: #e5f6ec;
+  --tint-orange: #fef1e8;
+  --tint-blue: #e6f0f8;
+  --tint-green: #e3f5ea;
   --tint-cream: #f7f5f0;         /* warm section background */
-  --tint-sky: #f1f6fc;           /* cool section background */
+  --tint-sky: #f0f5fa;           /* cool section background */
 
   /* ---- Neutrals ---- */
-  --text: #1a2233;
-  --text-muted: #556074;         /* AA on white, cream and sky */
-  --line: #e4e1d9;
+  --text: #16203a;
+  --text-muted: #525c70;         /* AA on white, cream and sky */
+  --line: #e3e1db;
   --surface: #ffffff;
 
   /* ---- Review flags (placeholders). Loud on purpose. ---- */
@@ -41,11 +60,12 @@
   --ph-ink: #5c4400;
 
   /* ---- Typography ---- */
-  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;  /* italic accent words in headings */
+  --font-heading: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Playfair Display", "Freight Display Pro", Georgia, serif;  /* italic accent words */
+  --font-label: "Oswald", "Trade Gothic Next Condensed", "Arial Narrow", sans-serif; /* small caps labels */
   --heading-weight: 800;
-  --heading-tracking: -0.03em;
+  --heading-tracking: -0.035em;
 
   /* ---- Shape and depth ---- */
   --radius-sm: 12px;
@@ -53,9 +73,9 @@
   --radius-lg: 28px;
   --radius-xl: 36px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgb(11 31 58 / 0.05), 0 4px 12px rgb(11 31 58 / 0.05);
-  --shadow: 0 2px 6px rgb(11 31 58 / 0.05), 0 18px 40px rgb(11 31 58 / 0.09);
-  --shadow-lg: 0 30px 80px rgb(11 31 58 / 0.18);
+  --shadow-sm: 0 1px 2px rgb(10 31 64 / 0.05), 0 4px 12px rgb(10 31 64 / 0.05);
+  --shadow: 0 2px 6px rgb(10 31 64 / 0.05), 0 18px 40px rgb(10 31 64 / 0.09);
+  --shadow-lg: 0 30px 80px rgb(10 31 64 / 0.2);
 
   /* ---- Layout ---- */
   --container: 1200px;

@@ -1,7 +1,7 @@
 {
   "_readme": "All page copy lives here. Edit the text between the quotes. [Square brackets] show up highlighted as fill-in fields. Anything containing TBD or PLACEHOLDER shows up as a yellow review flag. {{siteUrl}} is swapped for the site address set in config.json.  Wrap a word in *asterisks* to give it the italic accent style in headings. To start a new paragraph inside an email, use \\n\\n.",
   "topbar": {
-    "text": "#Parents4PASS · Free, practical school safety tools for parents",
+    "text": "#Parents4PASS · By parents, for parents. Free school safety tools.",
     "link": "Get the PASS Guidelines"
   },
   "nav": [
@@ -41,9 +41,9 @@
     "imageAlt": "Parents walking their children into school in the morning",
     "imageNote": "[PLACEHOLDER: photo of families at school drop-off]",
     "badges": [
-      "Free",
-      "Nonprofit",
-      "Product-neutral"
+      "By parents",
+      "For parents",
+      "Free, always"
     ],
     "imageSrc": "",
     "floatCard": {
@@ -60,9 +60,9 @@
     "label": "Proudly powered by",
     "lockupAlt": "SIA Women in Security Forum, a Partner Alliance for Safer Schools partner",
     "items": [
-      "Free to use",
-      "Nonprofit guidance",
-      "Product-neutral"
+      "Made by parents",
+      "Free, always",
+      "Nothing to sell"
     ]
   },
   "why": {
@@ -257,9 +257,9 @@
     ]
   },
   "social": {
-    "eyebrow": "Social media posts",
+    "eyebrow": "Share from your own accounts",
     "title": "Share it with your *circle*",
-    "intro": "Copy a caption, add a graphic and post. Every share helps another parent find these tools.",
+    "intro": "Post from your personal TikTok, Instagram or Facebook. Parents hearing from parents they know is how this spreads. Copy a caption, add a graphic and share.",
     "isDraft": true,
     "hashtag": "#Parents4PASS",
     "items": [
@@ -267,6 +267,11 @@
         "id": "awareness",
         "label": "Awareness",
         "text": "Did you know there's a free, nonprofit guide that helps schools plan for safety and security, step by step? It's called the PASS Guidelines, and most parents have never heard of it. I'm sharing it with my school. You can too: {{siteUrl}} #Parents4PASS"
+      },
+      {
+        "id": "tiktok-video",
+        "label": "TikTok or Reels",
+        "text": "I'm not a security expert. I'm just a parent. But I just learned there's a free, nonprofit guide that helps schools plan for safety step by step, and most of us have never heard of it. Here's how to ask your school about it in two minutes: {{siteUrl}} #Parents4PASS #ParentsOfTikTok"
       },
       {
         "id": "just-a-parent",
@@ -285,7 +290,30 @@
       }
     ],
     "postName": "You",
-    "postHandle": "Your post · just now"
+    "postHandle": "Your post · just now",
+    "shareLabel": "Share to",
+    "platforms": {
+      "facebook": {
+        "name": "Facebook",
+        "toast": "Caption copied! Paste it into your Facebook post."
+      },
+      "instagram": {
+        "name": "Instagram",
+        "toast": "Caption copied! Open Instagram and paste it into your post or story."
+      },
+      "tiktok": {
+        "name": "TikTok",
+        "toast": "Caption copied! Open TikTok and paste it into your video caption."
+      }
+    },
+    "tip": {
+      "title": "Sharing tips from parents",
+      "items": [
+        "Post from your own account. Friends trust friends.",
+        "Tag your PTO/PTA page and your school's parent group.",
+        "Always add #Parents4PASS so other parents can find you."
+      ]
+    }
   },
   "stories": {
     "eyebrow": "Parent stories",
@@ -468,8 +496,9 @@
     ],
     "summary": "Every safer school starts with someone asking the right questions.",
     "primaryCta": "Get the toolkit",
-    "shareCta": "Share #Parents4PASS",
-    "shareText": "Free tools to help parents start informed conversations about school safety. #Parents4PASS"
+    "shareCta": "More ways to share",
+    "shareText": "I'm a parent, not a security expert, and I just found free tools to help start a calm conversation about school safety. Take a look: {{siteUrl}} #Parents4PASS",
+    "shareTitle": "Share with your parent friends"
   },
   "footer": {
     "poweredBy": "Powered by SIA Women in Security Forum",
